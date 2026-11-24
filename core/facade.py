@@ -1,0 +1,90 @@
+"""Public synchronous entry points; mock data requires explicit opt-in."""
+import json, os
+from types import SimpleNamespace
+from uuid import uuid4
+from core.contracts import TripRequest, PlanningResponse, ValidationResult, ValidationIssue
+from core.tracing import record
+from core.planning import assemble, compare, revision
+from travel_agents.tool_adapters import Evidence
+from travel_agents.planner_agent import Draft, build_planner
+
+def _backend(mode):
+    if mode=='mock':
+        from tests.mocks import mock_tools, mock_validation
+        return mock_tools,mock_validation
+    from tools.attractions import search_attractions
+    from tools.weather import get_weather
+    from tools.prices import get_price_info
+    from validation.rules import validate_request, validate_plans
+    return SimpleNamespace(search_attractions=search_attractions,get_weather=get_weather,get_price_info=get_price_info),SimpleNamespace(validate_request=validate_request,validate_plans=validate_plans)
+
+def _run(request, previous=None):
+    from dotenv import load_dotenv
+    load_dotenv()
+    mode=os.getenv('TRAVEL_DATA_MODE','live')
+    trace=[]; rid=str(uuid4())
+    def error(code,message,validation=None):
+        return PlanningResponse(request_id=rid,validation=validation or ValidationResult(passed=False,issues=[ValidationIssue(code=code,severity='error',message=message)],checks=[]),trace=trace,status='error',error_code=code,message=message,data_mode='mock' if mode=='mock' else 'live')
+    try:
+        request=TripRequest.model_validate(request)
+        if previous is not None: previous=PlanningResponse.model_validate(previous)
+    except Exception: return error('INVALID_REQUEST','輸入資料格式不符')
+    if mode not in ('mock','live'): return error('CONFIG_ERROR','TRAVEL_DATA_MODE 必須為 mock 或 live')
+    try: tools,validator=_backend(mode)
+    except ImportError: return error('BACKEND_UNAVAILABLE','正式資料模組尚未安裝；開發測試可明確設定 mock')
+    try:
+        valid=ValidationResult.model_validate(validator.validate_request(request))
+        record(trace,'Validation','validate_request','success' if valid.passed else 'error')
+        if not valid.passed: return error('INVALID_REQUEST','旅遊需求未通過驗證',valid)
+        from core.config import model_name
+        model=model_name()
+    except Exception: return error('CONFIG_OR_VALIDATION_ERROR','請確認模型設定與輸入驗證模組')
+    try:
+        from agents import Runner, RunConfig
+        config=RunConfig(tracing_disabled=True)
+        evidence=Evidence(tools,trace)
+        planner=build_planner(model,evidence,request,config)
+        prompt='旅遊需求：'+request.model_dump_json()
+        if previous: prompt+='\n舊行程：'+json.dumps([p.model_dump(mode='json') for p in previous.options],ensure_ascii=False)
+        feedback=''; last=None
+        for attempt in range(3):
+            record(trace,'Travel Planner','run','started',f'第 {attempt+1} 次規劃')
+            try:
+                result=Runner.run_sync(planner,prompt+feedback,max_turns=6,run_config=config)
+                record(trace,'Travel Planner','run','success')
+                draft=Draft.model_validate(result.final_output)
+                plans=assemble(draft,request,evidence)
+                comparison=compare(plans,draft.summary)
+                candidate=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=ValidationResult(passed=False,issues=[],checks=[]),trace=trace,status='partial',error_code='PENDING_VALIDATION',message='候選方案待驗證',data_mode=mode)
+                v=ValidationResult.model_validate(validator.validate_plans(candidate,request))
+                # Independent minimum safeguards, including evidence and rain preference.
+                issues=list(v.issues)
+                def issue(code,msg): issues.append(ValidationIssue(code=code,severity='error',message=msg))
+                if not any(e.agent=='Data Researcher' and e.action=='run' and e.status=='success' for e in trace): issue('NO_RESEARCH','缺少成功的研究代理執行')
+                if len(plans)!=2 or {p.option_id for p in plans}!={'economy','balanced'}: issue('MISSING_OPTIONS','缺少雙方案')
+                for p in plans:
+                    if p.total_cost_twd is None or p.remaining_budget_twd is None or p.remaining_budget_twd<0: issue('COST_INVALID','費用未知或超預算')
+                    if request.weather_override:
+                        for d in p.days:
+                            if d.date==request.weather_override.date and any(s.attraction.indoor is not True for s in d.stops): issue('RAIN_OUTDOOR','模擬雨天請安排已確認室內景點')
+                v=ValidationResult(passed=v.passed and not any(i.severity=='error' for i in issues),issues=issues,checks=v.checks)
+                record(trace,'Validation','validate_plans','success' if v.passed else 'error')
+                if v.passed:
+                    final=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=v,trace=trace,status='ok',data_mode=mode)
+                    if previous: final.revision=revision(previous,final)
+                    return final
+                last=v
+                feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n已查詢景點：'+json.dumps([a.model_dump(mode='json') for a in evidence.attractions.values()],ensure_ascii=False)
+            except (ValueError, KeyError):
+                record(trace,'Travel Planner','assemble','error','候選格式或景點證據不符')
+                feedback='\n候選格式或景點 ID 不符，請依實際工具資料修正。'
+        return error('NO_FEASIBLE_PLAN','三次規劃仍未取得符合限制的雙方案',last)
+    except Exception:
+        record(trace,'Travel Planner','run','error','模型或 SDK 執行失敗')
+        return error('AGENT_ERROR','模型或 SDK 執行失敗，請確認金鑰、額度、模型與網路')
+
+def plan_trip(request: TripRequest) -> PlanningResponse:
+    return _run(request)
+
+def revise_trip(previous_response: PlanningResponse,new_request: TripRequest) -> PlanningResponse:
+    return _run(new_request,previous_response)
