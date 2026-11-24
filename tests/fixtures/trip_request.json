@@ -1,0 +1,14 @@
+{
+  "destination": "臺北市",
+  "start_date": "2026-12-05",
+  "days": 2,
+  "party_size": 2,
+  "budget_twd": 5000,
+  "preferences": [
+    "歷史文化",
+    "美食"
+  ],
+  "transport_mode": "public_transit_walking",
+  "pace": "normal",
+  "weather_override": null
+}

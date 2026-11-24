@@ -1,0 +1,21 @@
+{
+  "request_id": "mock-error",
+  "options": [],
+  "comparison": null,
+  "validation": {
+    "passed": false,
+    "issues": [
+      {
+        "code": "NO_FEASIBLE_PLAN",
+        "severity": "error",
+        "message": "模擬預算不足"
+      }
+    ],
+    "checks": []
+  },
+  "trace": [],
+  "status": "error",
+  "error_code": "NO_FEASIBLE_PLAN",
+  "message": "模擬無可行方案",
+  "data_mode": "mock"
+}
