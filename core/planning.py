@@ -18,6 +18,7 @@ def assemble(draft,request,evidence):
             weather=evidence.weather.get(day) or WeatherInfo(date=day,condition=None,status='unavailable')
             if request.weather_override and day==request.weather_override.date:
                 weather=WeatherInfo(date=day,condition='rain',status='scenario',fetched_at=datetime.now(timezone.utc))
+            if weather.status=='unavailable': warnings.append(f'{day}：天氣預報未取得，請行前確認')
             stops=[]
             for s in d.stops:
                 a=evidence.attractions[s.attraction_id]

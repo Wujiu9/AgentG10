@@ -27,11 +27,15 @@ def _run(request, previous=None):
         return PlanningResponse(request_id=rid,validation=validation or ValidationResult(passed=False,issues=[ValidationIssue(code=code,severity='error',message=message)],checks=[]),trace=trace,status='error',error_code=code,message=message,data_mode='mock' if mode=='mock' else 'live')
     try:
         request=TripRequest.model_validate(request)
-        if previous is not None: previous=PlanningResponse.model_validate(previous)
+        if previous is not None:
+            previous=PlanningResponse.model_validate(previous)
+            if previous.status != 'ok':
+                return error('INVALID_PREVIOUS_RESPONSE','請先取得有效的原始行程再重新規劃')
     except Exception: return error('INVALID_REQUEST','輸入資料格式不符')
     if mode not in ('mock','live'): return error('CONFIG_ERROR','TRAVEL_DATA_MODE 必須為 mock 或 live')
     try: tools,validator=_backend(mode)
     except ImportError: return error('BACKEND_UNAVAILABLE','正式資料模組尚未安裝；開發測試可明確設定 mock')
+    except Exception: return error('BACKEND_ERROR','資料模組初始化失敗')
     try:
         valid=ValidationResult.model_validate(validator.validate_request(request))
         record(trace,'Validation','validate_request','success' if valid.passed else 'error')
@@ -50,14 +54,19 @@ def _run(request, previous=None):
         feedback=''; last=None
         for attempt in range(3):
             record(trace,'Travel Planner','run','started',f'第 {attempt+1} 次規劃')
+            # Transport / SDK failures must not be mistaken for invalid itineraries.
+            result=Runner.run_sync(planner,prompt+feedback,max_turns=6,run_config=config)
+            record(trace,'Travel Planner','run','success')
             try:
-                result=Runner.run_sync(planner,prompt+feedback,max_turns=6,run_config=config)
-                record(trace,'Travel Planner','run','success')
                 draft=parse_draft(result.final_output)
                 plans=assemble(draft,request,evidence)
                 comparison=compare(plans,draft.summary)
                 candidate=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=ValidationResult(passed=False,issues=[],checks=[]),trace=trace,status='partial',error_code='PENDING_VALIDATION',message='候選方案待驗證',data_mode=mode)
-                v=ValidationResult.model_validate(validator.validate_plans(candidate,request))
+                try:
+                    v=ValidationResult.model_validate(validator.validate_plans(candidate,request))
+                except Exception:
+                    record(trace,'Validation','validate_plans','error','驗證模組執行或回傳格式異常')
+                    return error('VALIDATION_ERROR','行程驗證模組執行或回傳格式異常')
                 # Independent minimum safeguards, including evidence and rain preference.
                 issues=list(v.issues)
                 def issue(code,msg): issues.append(ValidationIssue(code=code,severity='error',message=msg))
@@ -69,7 +78,8 @@ def _run(request, previous=None):
                         for d in p.days:
                             if d.date==request.weather_override.date and any(s.attraction.indoor is not True for s in d.stops): issue('RAIN_OUTDOOR','模擬雨天請安排已確認室內景點')
                 v=ValidationResult(passed=v.passed and not any(i.severity=='error' for i in issues),issues=issues,checks=v.checks)
-                record(trace,'Validation','validate_plans','success' if v.passed else 'error')
+                record(trace,'Validation','validate_plans','success' if v.passed else 'error',
+                       ', '.join(sorted({i.code for i in v.issues if i.severity=='error'})))
                 if v.passed:
                     final=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=v,trace=trace,status='ok',data_mode=mode)
                     if previous: final.revision=revision(previous,final)
@@ -78,6 +88,7 @@ def _run(request, previous=None):
                 feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n已查詢景點：'+json.dumps([{'id':a.id,'tags':a.tags,'indoor':a.indoor} for a in evidence.attractions.values()],ensure_ascii=False)
             except (ValueError, KeyError):
                 record(trace,'Travel Planner','assemble','error','候選格式或景點證據不符')
+                last=ValidationResult(passed=False,issues=[ValidationIssue(code='INVALID_DRAFT',severity='error',message='候選格式或景點證據不符')],checks=[])
                 feedback='\n候選格式或景點 ID 不符，請依實際工具資料修正。'
         return error('NO_FEASIBLE_PLAN','三次規劃仍未取得符合限制的雙方案',last)
     except Exception as exc:
