@@ -6,7 +6,7 @@ from core.contracts import TripRequest, PlanningResponse, ValidationResult, Vali
 from core.tracing import record
 from core.planning import assemble, compare, revision
 from travel_agents.tool_adapters import Evidence
-from travel_agents.planner_agent import Draft, build_planner
+from travel_agents.planner_agent import parse_draft, build_planner
 
 def _backend(mode):
     if mode=='mock':
@@ -36,23 +36,24 @@ def _run(request, previous=None):
         valid=ValidationResult.model_validate(validator.validate_request(request))
         record(trace,'Validation','validate_request','success' if valid.passed else 'error')
         if not valid.passed: return error('INVALID_REQUEST','旅遊需求未通過驗證',valid)
-        from core.config import model_name
-        model=model_name()
+        from core.config import course_config, build_model
+        settings=course_config()
     except Exception: return error('CONFIG_OR_VALIDATION_ERROR','請確認模型設定與輸入驗證模組')
     try:
         from agents import Runner, RunConfig
         config=RunConfig(tracing_disabled=True)
         evidence=Evidence(tools,trace)
-        planner=build_planner(model,evidence,request,config)
+        model=build_model(settings)
+        planner=build_planner(model,evidence,request,config,output_mode=settings.output_mode)
         prompt='旅遊需求：'+request.model_dump_json()
-        if previous: prompt+='\n舊行程：'+json.dumps([p.model_dump(mode='json') for p in previous.options],ensure_ascii=False)
+        if previous: prompt+='\n舊行程：'+json.dumps([{'option_id':p.option_id,'days':[{'date':str(d.date),'stops':[{'id':s.attraction_id,'start':str(s.start_time),'end':str(s.end_time)} for s in d.stops]} for d in p.days],'total_cost_twd':p.total_cost_twd} for p in previous.options],ensure_ascii=False)
         feedback=''; last=None
         for attempt in range(3):
             record(trace,'Travel Planner','run','started',f'第 {attempt+1} 次規劃')
             try:
                 result=Runner.run_sync(planner,prompt+feedback,max_turns=6,run_config=config)
                 record(trace,'Travel Planner','run','success')
-                draft=Draft.model_validate(result.final_output)
+                draft=parse_draft(result.final_output)
                 plans=assemble(draft,request,evidence)
                 comparison=compare(plans,draft.summary)
                 candidate=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=ValidationResult(passed=False,issues=[],checks=[]),trace=trace,status='partial',error_code='PENDING_VALIDATION',message='候選方案待驗證',data_mode=mode)
@@ -74,14 +75,18 @@ def _run(request, previous=None):
                     if previous: final.revision=revision(previous,final)
                     return final
                 last=v
-                feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n已查詢景點：'+json.dumps([a.model_dump(mode='json') for a in evidence.attractions.values()],ensure_ascii=False)
+                feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n已查詢景點：'+json.dumps([{'id':a.id,'tags':a.tags,'indoor':a.indoor} for a in evidence.attractions.values()],ensure_ascii=False)
             except (ValueError, KeyError):
                 record(trace,'Travel Planner','assemble','error','候選格式或景點證據不符')
                 feedback='\n候選格式或景點 ID 不符，請依實際工具資料修正。'
         return error('NO_FEASIBLE_PLAN','三次規劃仍未取得符合限制的雙方案',last)
-    except Exception:
-        record(trace,'Travel Planner','run','error','模型或 SDK 執行失敗')
-        return error('AGENT_ERROR','模型或 SDK 執行失敗，請確認金鑰、額度、模型與網路')
+    except Exception as exc:
+        # Do not include raw provider errors, headers or prompts in trace.
+        kind=type(exc).__name__
+        status=getattr(exc,'status_code',None)
+        detail=kind+(f' HTTP {status}' if isinstance(status,int) else '')
+        record(trace,'Travel Planner','run','error',detail)
+        return error('AGENT_ERROR','課程模型或 SDK 執行失敗：'+detail)
 
 def plan_trip(request: TripRequest) -> PlanningResponse:
     return _run(request)
