@@ -1,0 +1,1144 @@
+[
+  {
+    "id": "taipei_3813",
+    "name": "艋舺夜市(俗稱萬華夜市)",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區西園路至梧州街段",
+    "latitude": 25.0360946,
+    "longitude": 121.4976021,
+    "tags": [
+      "觀光夜市",
+      "美食",
+      "戶外",
+      "購物"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3813",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3812",
+    "name": "臺北大巨蛋",
+    "district": "信義區",
+    "address": "110 臺北市信義區忠孝東路四段515號",
+    "latitude": 25.0424388,
+    "longitude": 121.5595043,
+    "tags": [
+      "藝文館所",
+      "戶外踏青",
+      "公共藝術",
+      "親子共遊",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內",
+      "戶外",
+      "親子"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3812",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_231",
+    "name": "白石湖吊橋",
+    "district": "內湖區",
+    "address": "114 臺北市內湖區碧山路24號",
+    "latitude": 25.09917,
+    "longitude": 121.58711,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "全天開放",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/231",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_177",
+    "name": "五指山系_劍潭山親山步道",
+    "district": "中山區",
+    "address": "104 臺北市中山區中山北路四段71巷2弄69號(公車劍潭站旁)",
+    "latitude": 25.0791285,
+    "longitude": 121.52494,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/177",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1572",
+    "name": "西門町",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區中華路(西門町徒步區)",
+    "latitude": 25.04458,
+    "longitude": 121.50753,
+    "tags": [
+      "主題商街",
+      "無障礙旅遊推薦景點"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1572",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_422",
+    "name": "貓空纜車",
+    "district": "文山區",
+    "address": "116 臺北市文山區萬興里新光路二段8號",
+    "latitude": 24.99634,
+    "longitude": 121.57635,
+    "tags": [
+      "親子共遊",
+      "無障礙旅遊推薦景點",
+      "親子",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": "週二至週四09:00 ~ 21:00 週五及國定假日前一天09:00 ~ 22:00 週六及國定假日08:30 ~ 22:00 週日及國定假日最後一天08:30 ~ 21:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/422",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1536",
+    "name": "士林觀光夜市",
+    "district": "士林區",
+    "address": "111 臺北市士林區大東路、大南路、文林路、基河路間與週邊",
+    "latitude": 25.08787,
+    "longitude": 121.52408,
+    "tags": [
+      "觀光夜市",
+      "美食",
+      "戶外",
+      "購物"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1536",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1534",
+    "name": "西昌街-青草巷",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區西昌街224巷",
+    "latitude": 25.0368398,
+    "longitude": 121.5003186,
+    "tags": [
+      "主題商街",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1534",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_257",
+    "name": "國立臺灣博物館_古生物館",
+    "district": "中正區",
+    "address": "100 臺北市中正區襄陽路25號",
+    "latitude": 25.04356,
+    "longitude": 121.51436,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": "週二至週日每日上午9:30起至下午5:00止 ＊每週一、除夕及春節初一休館。 ＊逢國定假日及連續假期均照常開館",
+    "admission": {
+      "category": "admission",
+      "amount_twd": 30,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.ntm.gov.tw/content_150.html",
+      "checked_at": "2026-11-26T20:00:00+08:00",
+      "note": "官方公告本館暨古生物館全票 NT$30/人"
+    },
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/257",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_418",
+    "name": "大稻埕慈聖宮",
+    "district": "大同區",
+    "address": "103 臺北市大同區保安街49巷17號",
+    "latitude": 25.06025,
+    "longitude": 121.51218,
+    "tags": [
+      "歷史建築",
+      "宗教信仰",
+      "文化",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/418",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_184",
+    "name": "南港山系_虎山親山步道",
+    "district": "信義區",
+    "address": "110 臺北市信義區福德街251巷慈惠堂登山口或福德街221巷進入至真光禪寺登山口",
+    "latitude": 25.03202,
+    "longitude": 121.58749,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/184",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1584",
+    "name": "艋舺服飾商圈",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區位於萬華區大理街、西園路、和平西路、康定路附近",
+    "latitude": 25.03434,
+    "longitude": 121.49936,
+    "tags": [
+      "主題商街",
+      "美食",
+      "購物",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": "商圈各店家營業時間不同",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1584",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1547",
+    "name": "和平西路三段_鳥店街",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區和平西路三段",
+    "latitude": 25.03484,
+    "longitude": 121.50367,
+    "tags": [
+      "主題商街",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": "一般店家營業約10:00~22:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1547",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1548",
+    "name": "沅陵商店街_鞋子街",
+    "district": "中正區",
+    "address": "100 臺北市中正區沅陵街1號",
+    "latitude": 25.0428768,
+    "longitude": 121.5127084,
+    "tags": [
+      "主題商街"
+    ],
+    "indoor": null,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1548",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_383",
+    "name": "山水綠生態公園",
+    "district": "南港區",
+    "address": "115 臺北市南港區南深路37 號",
+    "latitude": 25.0296,
+    "longitude": 121.62131,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "每日上午六時至晚上十時",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/383",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_9",
+    "name": "陽明山國家公園_冷水坑",
+    "district": "士林區",
+    "address": "111 臺北市士林區菁山路101巷170號",
+    "latitude": 25.16559,
+    "longitude": 121.56401,
+    "tags": [
+      "養生溫泉",
+      "戶外踏青",
+      "無障礙旅遊推薦景點",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/9",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_31",
+    "name": "二二八和平公園",
+    "district": "中正區",
+    "address": "100 臺北市中正區懷寧街、襄陽路、公園路、凱達格蘭大道口",
+    "latitude": 25.04132,
+    "longitude": 121.51516,
+    "tags": [
+      "藝文館所",
+      "戶外踏青",
+      "公共藝術",
+      "親子共遊",
+      "文化",
+      "室內",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/31",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1800",
+    "name": "松山火車站",
+    "district": "松山區",
+    "address": "105 臺北市松山區松山路11號 松山火車站",
+    "latitude": 25.0492841,
+    "longitude": 121.5782824,
+    "tags": [
+      "歷史建築",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "戶外",
+      "自然"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1800",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_380",
+    "name": "象山公園",
+    "district": "信義區",
+    "address": "110 臺北市信義區信義路5段150巷",
+    "latitude": 25.03042,
+    "longitude": 121.57011,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "全天",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/380",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_233",
+    "name": "內雙溪自然中心",
+    "district": "士林區",
+    "address": "111 臺北市士林區至善路三段150巷27號",
+    "latitude": 25.116021,
+    "longitude": 121.5771613,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "無障礙旅遊推薦景點",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/233",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1561",
+    "name": "景美夜市",
+    "district": "文山區",
+    "address": "116 臺北市文山區景美街(景華街與景美街一帶，鄰近景美國小)",
+    "latitude": 24.9906748,
+    "longitude": 121.5417185,
+    "tags": [
+      "觀光夜市",
+      "美食",
+      "戶外",
+      "購物"
+    ],
+    "indoor": null,
+    "opening_hours": "每日18:00~24:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1561",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_246",
+    "name": "擎天崗",
+    "district": "士林區",
+    "address": "111 臺北市士林區菁山路101巷246 號",
+    "latitude": 25.16727,
+    "longitude": 121.57419,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "無障礙旅遊推薦景點",
+      "戶外",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/246",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_28",
+    "name": "臺北自來水園區",
+    "district": "中正區",
+    "address": "100 臺北市中正區思源街1號",
+    "latitude": 25.01253,
+    "longitude": 121.53,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": "夏季期間 每年7月及8月：9時至18時(售票、入園至17時) 非夏季期間 每年1月至6月及9月至12月：9時至17時(售票、入園至16時) 備註： 1.每週一休園；週一適逢連續假日則照常營業。 2.水鄉庭園開放以夏季期間（７、８月）為主，非夏季期間依園區公告時間而定。",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/28",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_2175",
+    "name": "美堤河濱公園",
+    "district": "中山區",
+    "address": "104 臺北市中山區樂群一路基隆河基16號水門",
+    "latitude": 25.07538,
+    "longitude": 121.56087,
+    "tags": [
+      "單車遊蹤",
+      "戶外踏青",
+      "藍色水路",
+      "親子共遊",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2175",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1563",
+    "name": "雙城街夜市",
+    "district": "中山區",
+    "address": "104 臺北市中山區雙城街(農安街至雙城街13巷間)",
+    "latitude": 25.06422,
+    "longitude": 121.52436,
+    "tags": [
+      "觀光夜市",
+      "美食",
+      "戶外",
+      "購物"
+    ],
+    "indoor": false,
+    "opening_hours": "日攤：08:00~16:00；夜攤：17:00~24:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1563",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_237",
+    "name": "臺北松山機場觀景台",
+    "district": "松山區",
+    "address": "105 臺北市松山區敦化北路340之9號",
+    "latitude": 25.06423,
+    "longitude": 121.55082,
+    "tags": [
+      "公共藝術",
+      "親子共遊",
+      "無障礙旅遊推薦景點",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "每日9:00~21:00 機場開放時間 : 05:00 ~ 23:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/237",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_217",
+    "name": "台北101",
+    "district": "信義區",
+    "address": "110 臺北市信義區信義路5段7號",
+    "latitude": 25.03361,
+    "longitude": 121.56476,
+    "tags": [
+      "101亮點",
+      "無障礙旅遊推薦景點"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/217",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1535",
+    "name": "華西街觀光夜市",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區華西街(位於貴陽街與廣州街間)",
+    "latitude": 25.0385989,
+    "longitude": 121.4984424,
+    "tags": [
+      "觀光夜市",
+      "美食",
+      "戶外",
+      "購物"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1535",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1538",
+    "name": "饒河街觀光夜市",
+    "district": "松山區",
+    "address": "105 臺北市松山區八德路四段與松河街間且與之平行的饒河街上",
+    "latitude": 25.05091,
+    "longitude": 121.57754,
+    "tags": [
+      "觀光夜市",
+      "美食",
+      "戶外",
+      "購物"
+    ],
+    "indoor": false,
+    "opening_hours": "下午5時至凌晨0時",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1538",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_68",
+    "name": "艋舺龍山寺",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區廣州街211號",
+    "latitude": 25.0373161,
+    "longitude": 121.4998627,
+    "tags": [
+      "宗教信仰",
+      "文化",
+      "戶外",
+      "自然"
+    ],
+    "indoor": false,
+    "opening_hours": "6:00~22:00 (辦事處7:00-21:00)",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/68",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3811",
+    "name": "竹柏參道",
+    "district": "文山區",
+    "address": "116 臺北市文山區指南路三段33巷",
+    "latitude": 24.9808588,
+    "longitude": 121.5850202,
+    "tags": [
+      "宗教信仰",
+      "戶外踏青",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3811",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3805",
+    "name": "北投中心新村",
+    "district": "北投區",
+    "address": "112 臺北市北投區新民路22巷9號",
+    "latitude": 25.1389532,
+    "longitude": 121.5075254,
+    "tags": [
+      "歷史建築",
+      "無障礙旅遊推薦景點",
+      "文化"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3805",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3800",
+    "name": "量水室",
+    "district": "中正區",
+    "address": "100 臺北市中正區思源街1號",
+    "latitude": 25.0133312,
+    "longitude": 121.5306056,
+    "tags": [
+      "歷史建築",
+      "戶外踏青",
+      "文化",
+      "戶外"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3800",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3796",
+    "name": "地下水宮殿_觀音山蓄水池",
+    "district": "中正區",
+    "address": "100 臺北市中正區思源街1號",
+    "latitude": 25.0111161,
+    "longitude": 121.53346,
+    "tags": [
+      "戶外踏青",
+      "其他",
+      "戶外",
+      "自然"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3796",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3687",
+    "name": "臺北市電影主題公園",
+    "district": "萬華區",
+    "address": "108 臺北市萬華區康定路19號",
+    "latitude": 25.0447206,
+    "longitude": 121.5031913,
+    "tags": [
+      "藝文館所",
+      "文化",
+      "室內",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": null,
+    "opening_hours": "周一至周日10:00-22:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3687",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3686",
+    "name": "李國鼎故居",
+    "district": "中正區",
+    "address": "100 臺北市中正區泰安街2巷3號",
+    "latitude": 25.0406422,
+    "longitude": 121.5276709,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "親子共遊",
+      "文化",
+      "室內",
+      "親子"
+    ],
+    "indoor": true,
+    "opening_hours": "周二至周六10:00-16:00 (週一、週日及國定假日休館，如遇國定假日為連假亦休館)。",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3686",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3685",
+    "name": "閻錫山故居",
+    "district": "士林區",
+    "address": "111 臺北市士林區永公路245巷34弄273、277號",
+    "latitude": 25.1340668,
+    "longitude": 121.5605157,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "文化",
+      "室內",
+      "戶外",
+      "自然"
+    ],
+    "indoor": null,
+    "opening_hours": "周二至周日10:00-17:00 （週一休館）",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3685",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3683",
+    "name": "水源劇場",
+    "district": "中正區",
+    "address": "100 臺北市中正區羅斯福路四段92號10樓",
+    "latitude": 25.0135771,
+    "longitude": 121.5350643,
+    "tags": [
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": "配合使用單位之展演節目規劃需求辦理，如：14:30場次、13:30開放觀眾入場，19:30場次、18:30開放觀眾入場。",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3683",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3682",
+    "name": "永安藝文館",
+    "district": "文山區",
+    "address": "116 臺北市文山區木新路二段156-1號",
+    "latitude": 24.9844682,
+    "longitude": 121.5689688,
+    "tags": [
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": "週二至週日09:00-18:00，週一及國定假日休館",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3682",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3681",
+    "name": "太平國小",
+    "district": "大同區",
+    "address": "103 臺北市大同區延平北路二段239號",
+    "latitude": 25.061383,
+    "longitude": 121.5114488,
+    "tags": [
+      "親子共遊",
+      "其他",
+      "親子"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3681",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3679",
+    "name": "蟾蜍山煥民新村",
+    "district": "大安區",
+    "address": "106 臺北市大安區羅斯福路四段119巷66弄12號",
+    "latitude": 25.0094122,
+    "longitude": 121.5393341,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3679",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3678",
+    "name": "白色恐怖政治受難者紀念碑",
+    "district": "中正區",
+    "address": "100 臺北市中正區介壽公園",
+    "latitude": 25.0395081,
+    "longitude": 121.5141293,
+    "tags": [
+      "戶外踏青",
+      "親子共遊",
+      "戶外",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3678",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3676",
+    "name": "臺北記憶倉庫(三井倉庫)",
+    "district": "中正區",
+    "address": "100 臺北市中正區忠孝西路一段265號",
+    "latitude": 25.0476973,
+    "longitude": 121.5124261,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": "周二至週日11:00-19:00 （週一休館）",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3676",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3674",
+    "name": "天馬茶房",
+    "district": "大同區",
+    "address": "103 臺北市大同區南京西路189號",
+    "latitude": 25.0540212,
+    "longitude": 121.5121619,
+    "tags": [
+      "歷史建築",
+      "文化",
+      "美食"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3674",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3673",
+    "name": "國際書局(舊址)",
+    "district": "大同區",
+    "address": "103 臺北市大同區延平北路一段155號",
+    "latitude": 25.053777,
+    "longitude": 121.511891,
+    "tags": [
+      "其他",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3673",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3672",
+    "name": "台灣省政治建設協會辦公處(舊址)",
+    "district": "大同區",
+    "address": "103 臺北市大同區延平北路二段33號",
+    "latitude": 25.0560375,
+    "longitude": 121.5115512,
+    "tags": [
+      "其他",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3672",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3671",
+    "name": "大頭鼓亭",
+    "district": "大同區",
+    "address": "103 臺北市大同區安西街134號",
+    "latitude": 25.0618705,
+    "longitude": 121.5097225,
+    "tags": [
+      "其他"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3671",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3670",
+    "name": "憲兵第四團(舊址)",
+    "district": "大同區",
+    "address": "103 臺北市大同區涼州街28號",
+    "latitude": 25.0607248,
+    "longitude": 121.5127087,
+    "tags": [
+      "其他"
+    ],
+    "indoor": null,
+    "opening_hours": "開放空間 *現為停車場及大樓",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3670",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3669",
+    "name": "保密局北所(舊址)",
+    "district": "大同區",
+    "address": "103 臺北市大同區伊寧街46號",
+    "latitude": 25.0646585,
+    "longitude": 121.5116986,
+    "tags": [
+      "其他"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3669",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3668",
+    "name": "台北大橋",
+    "district": "大同區",
+    "address": "103 臺北市大同區臺北大橋",
+    "latitude": 25.0635322,
+    "longitude": 121.5077833,
+    "tags": [
+      "其他"
+    ],
+    "indoor": null,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3668",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_3667",
+    "name": "《台灣新生報》舊址",
+    "district": "中正區",
+    "address": "100 臺北市中正區衡陽路99號",
+    "latitude": 25.0425129,
+    "longitude": 121.5093429,
+    "tags": [
+      "其他"
+    ],
+    "indoor": null,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3667",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_2666",
+    "name": "佛光山台北道場",
+    "district": "信義區",
+    "address": "110 臺北市信義區松隆路327號",
+    "latitude": 25.0484531,
+    "longitude": 121.5791193,
+    "tags": [
+      "宗教信仰",
+      "戶外",
+      "自然"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2666",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_2647",
+    "name": "經國七海文化園區",
+    "district": "中山區",
+    "address": "104 臺北市中山區北安路301號",
+    "latitude": 25.0787301,
+    "longitude": 121.5368953,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2647",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_2643",
+    "name": "大橋教會(枋隙教會原址)",
+    "district": "大同區",
+    "address": "103 臺北市大同區迪化街二段67號",
+    "latitude": 25.0649519,
+    "longitude": 121.5096521,
+    "tags": [
+      "宗教信仰"
+    ],
+    "indoor": null,
+    "opening_hours": "星期一 休息 星期二 休息 星期三 09:00–18:00 星期四 09:00–18:00 星期五 09:00–18:00 星期六 13:00–19:00 星期日 09:00–18:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2643",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_2641",
+    "name": "順益台灣原住民博物館_美術分館",
+    "district": "中正區",
+    "address": "100 臺北市中正區延平南路5號",
+    "latitude": 25.0463767,
+    "longitude": 121.5109509,
+    "tags": [
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2641",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_2340",
+    "name": "忠泰美術館",
+    "district": "大安區",
+    "address": "106 臺北市大安區市民大道三段178號",
+    "latitude": 25.0442954,
+    "longitude": 121.5373147,
+    "tags": [
+      "藝文館所",
+      "文化",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": null,
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2340",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1980",
+    "name": "二二八國家紀念館",
+    "district": "中正區",
+    "address": "100 臺北市中正區南海路54號",
+    "latitude": 25.0316464,
+    "longitude": 121.5138879,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": "星期日: 10:00 – 17:00 星期一: 休息 星期二: 10:00 – 17:00 星期三: 10:00 – 17:00 星期四: 10:00 – 17:00 星期五: 10:00 – 17:00 星期六: 10:00 – 17:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1980",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1870",
+    "name": "赤粒藝術",
+    "district": "大安區",
+    "address": "106 臺北市大安區大安路一段116巷15號",
+    "latitude": 25.03991,
+    "longitude": 121.54508,
+    "tags": [
+      "藝文館所",
+      "文化",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": "週二至週日11:00~19:00，週一公休",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1870",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1869",
+    "name": "朝代畫廊 Dynasty Gallery",
+    "district": "大安區",
+    "address": "106 臺北市大安區樂利路41&43號",
+    "latitude": 25.0269352,
+    "longitude": 121.5516923,
+    "tags": [
+      "藝文館所",
+      "文化",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": "週一至週六11:00~19:00，週日休館",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1869",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  },
+  {
+    "id": "taipei_1863",
+    "name": "秋刀魚藝術中心",
+    "district": "中山區",
+    "address": "104 臺北市中山區基湖路137號一樓",
+    "latitude": 25.0783511,
+    "longitude": 121.5641472,
+    "tags": [
+      "藝文館所",
+      "文化",
+      "室內"
+    ],
+    "indoor": true,
+    "opening_hours": "週二至週六 13:00~19:00 , 週一休館，週日採預約制",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1863",
+    "fetched_at": "2026-11-26T21:10:59+08:00"
+  }
+]
