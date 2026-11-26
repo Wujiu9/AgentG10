@@ -138,7 +138,7 @@ def render_request_form(
 
 
 def build_flowchart_dot(option: Dict[str, Any]) -> str:
-    """Builds Graphviz DOT code from a serialized PlanOption dictionary."""
+    """Builds Graphviz DOT syntax from a serialized PlanOption dictionary."""
     label = option.get("label", option.get("option_id", ""))
     total_cost = option.get("total_cost_twd")
     cost_str = f"NT${total_cost:,}" if total_cost is not None else "總額未知 (null)"
@@ -279,6 +279,9 @@ def render_response_section(
     if revision:
         with st.container(border=True):
             st.markdown(f"**🔄 修訂紀錄（源自 `{revision.get('previous_request_id')}`）**：{revision.get('summary', '')}")
+            changes = revision.get("changes")
+            if changes:
+                st.json(changes, expanded=False)
 
     comparison = resp.get("comparison") or {}
     if comparison.get("summary"):
