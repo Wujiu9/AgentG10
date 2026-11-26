@@ -1,0 +1,19 @@
+{
+  "description": "預先定義的驗收需求，不是模型輸出或已通過的結果。日期於執行時換算為臺北當地未來日期。",
+  "cases": [
+    {"id":"A01","title":"展示基準：兩天文化美食","days":2,"party_size":2,"budget_twd":5000,"preferences":["歷史文化","美食"],"transport_mode":"public_transit_walking","pace":"normal","expected":"ok"},
+    {"id":"A02","title":"一日單人文化","days":1,"party_size":1,"budget_twd":1200,"preferences":["歷史文化"],"transport_mode":"mrt","pace":"normal","expected":"ok"},
+    {"id":"A03","title":"一日三人步行","days":1,"party_size":3,"budget_twd":2500,"preferences":["文化","美食"],"transport_mode":"walking","pace":"relaxed","expected":"ok"},
+    {"id":"A04","title":"三天兩人","days":3,"party_size":2,"budget_twd":8500,"preferences":["歷史文化","藝術"],"transport_mode":"public_transit_walking","pace":"normal","expected":"ok"},
+    {"id":"A05","title":"六人上限","days":1,"party_size":6,"budget_twd":7000,"preferences":["美食","文化"],"transport_mode":"bus","pace":"relaxed","expected":"ok"},
+    {"id":"A06","title":"室內偏好","days":2,"party_size":1,"budget_twd":3500,"preferences":["室內","藝術"],"transport_mode":"mrt","pace":"relaxed","expected":"ok"},
+    {"id":"A07","title":"戶外偏好","days":1,"party_size":2,"budget_twd":2000,"preferences":["自然","戶外"],"transport_mode":"public_transit_walking","pace":"normal","expected":"ok"},
+    {"id":"A08","title":"兩日第二天模擬雨天","days":2,"party_size":2,"budget_twd":5000,"preferences":["文化","美食"],"transport_mode":"public_transit_walking","pace":"normal","rain_day":2,"expected":"ok"},
+    {"id":"A09","title":"較緊預算","days":1,"party_size":2,"budget_twd":1100,"preferences":["文化"],"transport_mode":"walking","pace":"normal","expected":"ok"},
+    {"id":"A10","title":"明顯不足預算","days":2,"party_size":2,"budget_twd":1,"preferences":["文化"],"transport_mode":"public_transit_walking","pace":"normal","expected":"budget_error"}
+  ],
+  "revisions": [
+    {"id":"R01","title":"基準方案降低整團預算","base":"A01","budget_twd":3500,"expected":"ok"},
+    {"id":"R02","title":"基準方案第二日模擬雨天","base":"A01","rain_day":2,"expected":"ok"}
+  ]
+}
