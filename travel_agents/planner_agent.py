@@ -5,6 +5,8 @@ from typing import Literal
 from travel_agents.research_agent import build_researcher, MAX_RESEARCH_TURNS
 from core.tracing import record
 from core.planning import admission_price, group_admission, budget_limits
+from core.feasibility import assess_evidence, FeasibilityError
+from travel_agents.tool_adapters import MAX_TOOL_CALLS
 
 class DraftStop(BaseModel):
     model_config=ConfigDict(extra='forbid')
@@ -94,7 +96,7 @@ def build_itinerary_agent(model, output_mode='text'):
                  model_settings=ModelSettings(tool_choice='none', max_tokens=4000), instructions=instructions)
 
 
-def complete_evidence(evidence, request):
+def complete_evidence(evidence, request, reserve=0):
     """Bounded deterministic completion; explicitly NOT autonomous Agent tool calls."""
     from datetime import timedelta
     origin = 'Research Coordinator'
@@ -104,10 +106,59 @@ def complete_evidence(evidence, request):
         day = request.start_date + timedelta(days=i)
         if day not in evidence.weather:
             evidence.call('get_weather', day, '臺北市', origin=origin)
-    # Prefer the price evidence already acquired by the researcher. Only fill missing admissions.
-    for a in list(evidence.attractions.values()):
-        if a.id not in evidence.prices and (a.admission is None or a.admission.amount_twd is None):
-            evidence.call('get_price_info', a.id, origin=origin)
+    fill_missing_prices(evidence, reserve=reserve)
+
+
+def fill_missing_prices(evidence, reserve=0, priority_ids=()):
+    """Keep the shared tool budget and reserve calls for bounded supplementation."""
+    priority = set(priority_ids)
+    candidates = sorted(evidence.attractions.values(), key=lambda a: a.id not in priority)
+    for a in candidates:
+        if evidence.calls >= MAX_TOOL_CALLS-reserve:
+            break
+        if a.id not in evidence.prices and admission_price(evidence,a).amount_twd is None:
+            evidence.call('get_price_info', a.id, origin='Research Coordinator')
+
+
+def preflight_evidence(evidence, request):
+    """Run after autonomous research; no extra model calls for infeasible evidence."""
+    origin = 'Research Coordinator'
+    def check():
+        report = assess_evidence(evidence, request)
+        record(evidence.trace, origin, 'feasibility_check', 'success' if report['code'] is None else 'partial',
+               json.dumps(report, ensure_ascii=False, separators=(',',':')))
+        return report
+
+    # Fixed-cost infeasibility cannot be improved by querying more attractions.
+    report = assess_evidence(evidence, request)
+    if report['code'] == 'OVER_BUDGET':
+        check()
+    else:
+        # Leave up to two slots for the fallback search, even with many unknown tickets.
+        complete_evidence(evidence, request, reserve=2)
+        report = check()
+        if report['code'] is not None:
+            queries = [['室內'], ['一般遊覽']] if request.weather_override else [['一般遊覽']]
+            for index, preferences in enumerate(queries):
+                if evidence.calls >= MAX_TOOL_CALLS:
+                    break
+                before = set(evidence.attractions)
+                record(evidence.trace, origin, 'supplement_evidence', 'started',
+                       json.dumps({'preferences':preferences,'limit':40}, ensure_ascii=False))
+                evidence.call('search_attractions', preferences, 40, origin=origin)
+                new = set(evidence.attractions)-before
+                fill_missing_prices(evidence, reserve=len(queries)-index-1, priority_ids=new)
+                report = check()
+                if report['code'] is None:
+                    break
+        else:
+            # If already feasible, use any reserved slots for normal missing-price completion.
+            if evidence.calls >= MAX_TOOL_CALLS-2:
+                fill_missing_prices(evidence)
+                report = check()
+    if report['code'] is not None:
+        record(evidence.trace, origin, 'feasibility_block', 'error', report['code'])
+        raise FeasibilityError(report['code'], report['message'])
 
 
 def evidence_payload(evidence, request=None):
@@ -143,7 +194,7 @@ def run_candidate(delegator, model, evidence, request, run_config, output_mode, 
                 break
         else:
             raise RuntimeError('Research delegation did not complete')
-        complete_evidence(evidence, request)
+        preflight_evidence(evidence, request)
         evidence.research_ready=True
     if not evidence.attractions:
         raise RuntimeError('No attraction evidence')

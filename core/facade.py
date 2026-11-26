@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 from core.contracts import TripRequest, PlanningResponse, ValidationResult, ValidationIssue
 from core.tracing import record
+from core.feasibility import FeasibilityError
 from core.planning import assemble, compare, revision, budget_feedback, trim_optional_stops
 from travel_agents.tool_adapters import Evidence
 from travel_agents.planner_agent import parse_draft, build_planner, run_candidate
@@ -118,6 +119,9 @@ def _run(request, previous=None):
                 last=ValidationResult(passed=False,issues=[ValidationIssue(code='INVALID_DRAFT',severity='error',message='候選格式或景點證據不符')],checks=[])
                 feedback='\n候選格式或景點 ID 不符，請依實際工具資料修正。'
         return error('NO_FEASIBLE_PLAN','三次規劃仍未取得符合限制的雙方案',last)
+    except FeasibilityError as exc:
+        record(trace,'Travel Planner','run','error',exc.code)
+        return error(exc.code,exc.message)
     except Exception as exc:
         # Do not include raw provider errors, headers or prompts in trace.
         kind=type(exc).__name__
