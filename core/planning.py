@@ -24,10 +24,27 @@ def fixed_cost_lines(request, option_id):
     ]
 
 def admission_price(evidence, attraction):
+    """Resolve one usable ticket without letting an inconclusive lookup erase verified evidence."""
+    def usable(p):
+        return p is not None and p.category=='admission' and p.unit in ('person','group')
+    def unknown():
+        return PriceItem(category='admission',amount_twd=None,unit='person',evidence='unknown',note='票價缺漏或計價方式不明')
+
+    cached=attraction.admission
     prices=evidence.prices.get(attraction.id)
-    if prices is None: prices=[attraction.admission] if attraction.admission else []
+    if prices is None:
+        return cached if usable(cached) else unknown()
     tickets=[p for p in prices if p.category=='admission']
-    return tickets[0] if len(tickets)==1 and tickets[0].unit in ('person','group') else PriceItem(category='admission',amount_twd=None,unit='person',evidence='unknown',note='票價缺漏或計價方式不明')
+    verified_cache=usable(cached) and cached.evidence=='verified'
+    if not tickets:
+        return cached if verified_cache else unknown()
+    # Multiple admission records or unsupported units are ambiguous, not missing data.
+    if len(tickets)!=1 or not usable(tickets[0]):
+        return unknown()
+    queried=tickets[0]
+    if verified_cache and queried.evidence in ('unknown','estimated'):
+        return cached
+    return queried
 
 def group_admission(price, request):
     return None if price.amount_twd is None else price.amount_twd*(request.party_size if price.unit=='person' else 1)
