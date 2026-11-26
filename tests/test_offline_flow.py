@@ -46,6 +46,7 @@ def simulate(monkeypatch):
                 if isinstance(result,Exception): raise result
                 return SimpleNamespace(final_output=result)
         monkeypatch.setitem(sys.modules,'agents',SimpleNamespace(Runner=ScriptedRunner,RunConfig=lambda **kw: SimpleNamespace(**kw)))
+        monkeypatch.setattr(facade,'run_candidate',lambda planner,model,evidence,request,config,mode,prompt: ScriptedRunner.run_sync(planner,prompt))
         return prompts
     return setup
 

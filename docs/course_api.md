@@ -32,3 +32,6 @@ python -m core.probe_course_api sdk
 Planner 預設 text 模式，以 JSON Schema 作提示，回傳 JSON 文字後由 Pydantic 驗證，再交 Python 費用與 Validation，不會因為 JSON 可解析就直接通過。原因：vLLM 的 tool calling 與 schema 同時使用需實測；只有確認相容後才改 LLM_OUTPUT_MODE=schema。Researcher 仍具有真正的工具呼叫；沒有 mock LLM 或假造工具紀錄。限制每輪 Planner 輸出 3000 tokens、Researcher 1200 tokens，壓縮重規劃時附帶的舊行程與候選資料；16,384 context 仍需實測是否足夠。原有重試與工具限制保留，HTTP 自動重試設 0。若模型或 SDK 失敗，trace 記錄例外類型與可能的 HTTP 狀態，不含金鑰及原始請求。
 
 SDK 工具測試成功才執行 `python -m core.demo_agent`，目前仍用虛構景點，不是正式資料，也不代表已通過 T05/T06/T11/T12。尚未連接正式費用、Validation、Streamlit。正式資料契約仍待組員確認。
+
+## 2026-11-26 Server 2 修正
+已在 group10 的 Server 2 驗證內部 `http://127.0.0.1:8000/v1`、Qwen3-14B 文字/工具/簡單 schema 與 SDK 單工具執行；校方防火牆限制外部連線，勿依賴 Windows 直接呼叫。初次雙 Agent 真實測試失敗，診斷為 `Tool search_attractions not found in agent Travel Planner`。另一次研究代理成功結束卻無工具事件。採用兩階段執行，詳細見 agent_architecture.md 與 agent_stages_fix.md。此段覆蓋上方舊執行輪數與輸出上限說明。Server 端優先單獨驗收 A01，不直接執行全案例或重規劃。

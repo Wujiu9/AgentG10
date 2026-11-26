@@ -47,7 +47,8 @@ def evaluate(response, request, expected, mode, previous=None):
     check({p.option_id for p in r.options} == {'economy','balanced'}, '缺少雙方案')
     for agent in ('Travel Planner','Data Researcher'):
         check(any(e.agent==agent and e.action=='run' and e.status=='success' for e in r.trace), f'缺少 {agent} 成功事件')
-    check(any(e.action=='tool_call' and e.tool=='search_attractions' and e.status=='success' for e in r.trace), '缺少景點查詢成功事件')
+    check(any(e.agent=='Travel Planner' and e.action=='delegate' and e.status=='success' for e in r.trace), '缺少真實委派成功事件')
+    check(any(e.agent=='Data Researcher' and e.action=='tool_call' and e.tool=='search_attractions' and e.status=='success' for e in r.trace), '缺少研究代理自主景點查詢成功事件（程式補查不算）')
     check(any(e.action=='validate_plans' and e.status=='success' for e in r.trace), '缺少行程驗證成功事件')
     if len(r.options)==2:
         check(signature(r.options[0]) != signature(r.options[1]), '兩方案沒有可量化差異')
@@ -115,6 +116,7 @@ def main(argv=None):
     p.add_argument('--execute',action='store_true',help='明確同意呼叫真實課程模型')
     p.add_argument('--mode',choices=['mock','live'],help='資料工具模式，與模型真實執行不同')
     p.add_argument('--start-date',type=date.fromisoformat,help='起始日，預設臺北當地兩天後')
+    p.add_argument('--baseline-report',type=Path,help='僅 mock 修訂案例：重用先前通過的基準報告，不重新呼叫基準模型')
     p.add_argument('--out',type=Path,help='新的 JSON 結果檔（不可覆蓋）')
     args=p.parse_args(argv)
     manifest=load_cases(); normal=manifest['cases']; revisions=manifest['revisions']; cases={c['id']:c for c in normal+revisions}
@@ -129,7 +131,7 @@ def main(argv=None):
     if any(k not in cases for k in selected): p.error('未知案例 ID')
     for k in selected[:]:
         base=cases[k].get('base')
-        if base and base not in selected: selected.insert(0,base)
+        if base and base not in selected and not args.baseline_report: selected.insert(0,base)
     selected=[k for k in cases if k in selected]
     start=args.start_date or datetime.now(TAIPEI).date()+timedelta(days=2)
     if start<datetime.now(TAIPEI).date(): p.error('起始日不可為過去日期')
@@ -138,11 +140,32 @@ def main(argv=None):
     try: settings=course_config()
     except Exception as exc:
         print('課程模型設定錯誤：'+type(exc).__name__); return 2
+    responses={}; requests={}; reused={}
+    if args.baseline_report:
+        if args.mode!='mock' or any(not cases[k].get('base') for k in selected):
+            p.error('--baseline-report 僅支援 mock 模式的修訂案例')
+        try:
+            saved=json.loads(args.baseline_report.read_text(encoding='utf-8'))
+            if (saved['model'],saved['output_mode'],saved['data_mode'],saved['model_execution']) != (settings.model,settings.output_mode,args.mode,'real_course_api'):
+                raise ValueError('model or mode mismatch')
+            for base in dict.fromkeys(cases[k]['base'] for k in selected):
+                matches=[e for e in saved['results'] if e['id']==base and e['result']=='pass']
+                if len(matches)!=1: raise ValueError('baseline must have passed')
+                entry=matches[0]; q=TripRequest.model_validate(entry['request']); r=PlanningResponse.model_validate(entry['response'])
+                if q.start_date<datetime.now(TAIPEI).date() or (args.start_date and q.start_date!=args.start_date):
+                    raise ValueError('baseline date mismatch or expired')
+                if q!=make_request(cases[base],q.start_date) or evaluate(r,q,cases[base]['expected'],args.mode):
+                    raise ValueError('baseline request or validation mismatch')
+                responses[base]=r; requests[base]=q
+                reused[base]={'request_id':r.request_id,'request':entry['request'],'source_elapsed_seconds':entry['elapsed_seconds']}
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            p.error('無法重用基準報告：'+type(exc).__name__)
     report={'started_at':datetime.now(TAIPEI).isoformat(),'model':settings.model,'output_mode':settings.output_mode,'data_mode':args.mode,'model_execution':'real_course_api','selected_cases':selected,'results':[]}
+    if reused:
+        report['reused_baselines']={'source_report':args.baseline_report.name,'cases':reused}
     args.out.parent.mkdir(parents=True,exist_ok=True)
     # Reserve path before model calls, never overwrite another run.
     with args.out.open('x',encoding='utf-8') as f: json.dump(report,f,ensure_ascii=False,indent=2)
-    responses={}; requests={}
     for k in selected:
         case=cases[k]; base=case.get('base')
         prev=responses.get(base) if base else None

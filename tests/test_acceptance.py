@@ -43,6 +43,7 @@ def test_fixture_not_real_trace():
 def test_evaluation_with_synthetic_trace():
     r,q=sample()
     for agent in ('Travel Planner','Data Researcher'): record(r.trace,agent,'run','success','synthetic test')
+    record(r.trace,'Travel Planner','delegate','success','synthetic test','research_trip')
     record(r.trace,'Data Researcher','tool_call','success','synthetic test','search_attractions')
     record(r.trace,'Validation','validate_plans','success','synthetic test')
     assert not acceptance.evaluate(r,q,'ok','mock')

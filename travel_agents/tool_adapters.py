@@ -8,12 +8,13 @@ class Evidence:
         self.tools, self.trace = tools, trace
         self.attractions, self.weather, self.prices = {}, {}, {}
         self.calls = 0
+        self.research_ready = False
 
-    def call(self, name, *args):
+    def call(self, name, *args, origin="Data Researcher"):
         if self.calls >= 45:
             return json.dumps({'error':'TOOL_LIMIT'})
         self.calls += 1
-        record(self.trace,'Data Researcher','tool_call','started',tool=name)
+        record(self.trace,origin,'tool_call','started',tool=name)
         try:
             result = getattr(self.tools,name)(*args)
             if name == 'search_attractions':
@@ -27,10 +28,10 @@ class Evidence:
             else:
                 result = [PriceItem.model_validate(x) for x in result]
                 self.prices[args[0]] = result
-            record(self.trace,'Data Researcher','tool_call','success',tool=name)
+            record(self.trace,origin,'tool_call','success',tool=name)
             return json.dumps([x.model_dump(mode='json') for x in result] if isinstance(result,list) else result.model_dump(mode='json'),ensure_ascii=False)
         except Exception:
-            record(self.trace,'Data Researcher','tool_call','error','資料工具失敗',name)
+            record(self.trace,origin,'tool_call','error','資料工具失敗',name)
             return json.dumps({'error':'API_ERROR'},ensure_ascii=False)
 
 def build_tools(evidence, request):
