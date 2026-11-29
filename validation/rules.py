@@ -137,6 +137,15 @@ def _validate_single_option(
 
     seen_attractions: set[str] = set()
     for day in option.days:
+        # 每日至少須安排 1 個景點，不允許空白行程通過驗證
+        if not day.stops:
+            issues.append(ValidationIssue(
+                code="NO_FEASIBLE_PLAN",
+                severity="error",
+                message=f"方案 {option.label} 在 {day.date} 未安排任何景點（每日至少須包含 1 個景點）。",
+                option_id=opt_id,
+            ))
+
         if request.weather_override and day.date == request.weather_override.date:
             if day.weather is not None and day.weather.status == "forecast":
                 issues.append(ValidationIssue(
@@ -265,11 +274,12 @@ def validate_plans(
     *,
     today: date | None = None,
 ) -> ValidationResult:
-    """驗證規劃結果（雙方案完整度、預算、費用重算、時間重疊、重複景點、來源與差異）。"""
+    """驗證規劃結果（雙方案完整度、每日至少一景點、預算、費用重算、時間重疊、重複景點、來源與差異）。"""
     checks = [
         "request",
         "options",
         "days",
+        "non_empty_days",
         "budget",
         "costs",
         "time_overlap",
