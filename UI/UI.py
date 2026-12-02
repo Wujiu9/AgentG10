@@ -1,50 +1,140 @@
 from datetime import date, timedelta
 from typing import Dict, Any, List, Optional, Tuple
 import streamlit as st
+import pydeck as pdk
+
+
+def inject_custom_css() -> None:
+    """注入側邊欄感應式（Hover）展開樣式與箭頭差異對照樣式。"""
+    st.markdown(
+        """
+        <style>
+        /* 側邊欄主旅程群組卡片 */
+        [data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] {
+            transition: all 0.25s ease-in-out;
+            border-radius: 10px;
+            margin-bottom: 6px;
+        }
+        [data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+            border-color: #2B7A78 !important;
+            box-shadow: 0 4px 12px rgba(43, 122, 120, 0.15);
+        }
+        /* 預設將非選中主旅程的子微調區塊收合，滑鼠懸停 (hover) 時感應展開 */
+        [data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"] .rev-sublist {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.25s ease;
+        }
+        [data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"]:hover .rev-sublist,
+        [data-testid="stSidebar"] div[data-testid="stVerticalBlockBorderWrapper"].is-active .rev-sublist {
+            max-height: 500px;
+            opacity: 1;
+        }
+        /* 微調前後箭頭對照卡片 */
+        .diff-arrow-box {
+            background-color: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+        }
+        .arrow-badge {
+            display: inline-block;
+            background: #2B7A78;
+            color: #FFFFFF;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin: 0 8px;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_sidebar(
     history: List[Dict[str, Any]],
-    current_index: Optional[int],
-) -> Optional[int]:
+    current_trip_idx: Optional[int],
+    current_rev_idx: Optional[int],
+) -> Tuple[Optional[int], Optional[int]]:
     """
-    Renders the last 3 search history jump buttons in the sidebar.
-    Returns: updated_current_index
+    渲染側邊欄：外層為近三次不同旅程（不同開頭），
+    滑鼠懸停在某個旅程上時，會感應浮現並展開該旅程的原始版與近三次微調歷史。
+    Returns: (updated_trip_idx, updated_rev_idx)
     """
-    updated_index = current_index
+    inject_custom_css()
+    new_trip_idx = current_trip_idx
+    new_rev_idx = current_rev_idx
 
     with st.sidebar:
-        st.header("🕒 近三次搜尋紀錄")
+        st.header("🕒 近三次旅程與微調紀錄")
         if not history:
             st.info("目前尚無搜尋紀錄，請在右側設定條件並送出規劃。")
-        else:
-            st.caption("點擊下方按鈕切換檢視該次規劃結果：")
-            for idx in range(len(history) - 1, -1, -1):
-                rec = history[idx]
-                is_selected = idx == current_index
-                resp_d = rec["response_dict"]
-                req_id = resp_d.get("request_id", f"req-{idx}")
-                status_val = resp_d.get("status", "error")
-                status_badge = "✅" if status_val == "ok" else ("⚠️" if status_val == "partial" else "❌")
+            return new_trip_idx, new_rev_idx
 
-                btn_text = f"{'👉 ' if is_selected else ''}{status_badge} [{req_id}] {rec['label']}"
+        st.caption("💡 將滑鼠移至下方旅程項目上，即可展開該行程的**近三次微調紀錄**並點擊跳轉：")
+
+        # 反向遍歷主旅程（最新建立的旅程在最上方）
+        for t_idx in range(len(history) - 1, -1, -1):
+            trip_group = history[t_idx]
+            is_trip_selected = (t_idx == current_trip_idx)
+            versions: List[Dict[str, Any]] = trip_group["versions"]  # index 0 為原始規劃，1..3 為微調版本
+            latest_ver = versions[-1]
+            latest_status = latest_ver["response_dict"].get("status", "error")
+            status_badge = "✅" if latest_status == "ok" else ("⚠️" if latest_status == "partial" else "❌")
+
+            with st.container(border=True):
+                # 主旅程標題按鈕（點擊直接跳轉至該旅程最新狀態）
+                main_prefix = "👉 " if is_trip_selected else ""
+                rev_count = len(versions) - 1
+                rev_tag = f"（含 {rev_count} 次微調）" if rev_count > 0 else "（原始規劃）"
+                main_btn_label = f"{main_prefix}{status_badge} {trip_group['base_label']} {rev_tag}"
+
                 if st.button(
-                    btn_text,
-                    key=f"nav_{req_id}_{idx}",
+                    main_btn_label,
+                    key=f"trip_main_{trip_group['group_id']}_{t_idx}",
                     use_container_width=True,
-                    type="primary" if is_selected else "secondary",
+                    type="primary" if (is_trip_selected and current_rev_idx == len(versions) - 1) else "secondary",
                 ):
-                    updated_index = idx
+                    new_trip_idx = t_idx
+                    new_rev_idx = len(versions) - 1
 
-    return updated_index
+                # 感應式展開區域：顯示原始版本 + 最多近三次微調紀錄
+                st.markdown('<div class="rev-sublist">', unsafe_allow_html=True)
+                st.caption("↳ 滑鼠感應展開・版本跳轉清單：")
+                for v_idx, ver in enumerate(versions):
+                    is_ver_active = is_trip_selected and (v_idx == current_rev_idx)
+                    v_req_id = ver["response_dict"].get("request_id", f"v{v_idx}")
+                    v_status = ver["response_dict"].get("status", "error")
+                    v_icon = "✅" if v_status == "ok" else ("⚠️" if v_status == "partial" else "❌")
+
+                    if v_idx == 0:
+                        v_title = f"🌱 初始規劃 [{v_req_id}]"
+                    else:
+                        v_title = f"🔄 微調 #{ver.get('rev_seq', v_idx)} [{v_req_id}] ({ver.get('short_note', '')})"
+
+                    if st.button(
+                        f"{'▶ ' if is_ver_active else ' '}{v_icon} {v_title}",
+                        key=f"ver_btn_{trip_group['group_id']}_{t_idx}_{v_idx}",
+                        use_container_width=True,
+                        type="primary" if is_ver_active else "secondary",
+                    ):
+                        new_trip_idx = t_idx
+                        new_rev_idx = v_idx
+                st.markdown("</div>", unsafe_allow_html=True)
+
+    return new_trip_idx, new_rev_idx
 
 
 def render_request_form(
-    has_previous: bool,
+    can_revise: bool,
+    current_trip_label: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], bool, bool]:
     """
-    Renders the TripRequest input form and action buttons.
-    Returns: (raw_request_dict, submit_new, submit_revise)
+    渲染 TripRequest 輸入表單與操作按鈕。
+    can_revise: 僅當目前檢視的行程狀態為 'ok' 時為 True。
     """
     st.title("✈️ 臺北市智慧旅遊規劃助手 (AgentG10)")
 
@@ -120,28 +210,34 @@ def render_request_form(
             "weather_override": weather_override,
         }
 
-        btn_col1, btn_col2, _ = st.columns([1.2, 1.5, 3])
+        btn_col1, btn_col2, msg_col = st.columns([1.3, 1.7, 2.6])
         with btn_col1:
             submit_new = st.button(
-                "🚀 生成新規劃 (plan_trip)",
+                "🚀 開啟新旅程規劃 (plan_trip)",
                 type="primary",
                 use_container_width=True,
             )
         with btn_col2:
             submit_revise = st.button(
-                "🔄 基於當前結果微調 (revise_trip)",
-                disabled=not has_previous,
+                "🔄 微調當前旅程 (revise_trip)",
+                disabled=not can_revise,
                 use_container_width=True,
+                help="僅當目前檢視的規劃狀態為成功 (ok) 時，才可作為微調基準。",
             )
+        with msg_col:
+            if can_revise and current_trip_label:
+                st.caption(f"📌 微調將歸入目前旅程群組：**{current_trip_label}**")
+            else:
+                st.caption("ℹ️ 需先產生狀態為成功 (`ok`) 的規劃，方可啟用微調功能。")
 
     return raw_request_dict, submit_new, submit_revise
 
 
 def build_flowchart_dot(option: Dict[str, Any]) -> str:
-    """Builds Graphviz DOT syntax from a serialized PlanOption dictionary."""
+    """將 PlanOption 轉換為 Graphviz DOT 流程圖語法。"""
     label = option.get("label", option.get("option_id", ""))
     total_cost = option.get("total_cost_twd")
-    cost_str = f"NT${total_cost:,}" if total_cost is not None else "總額未知 (null)"
+    cost_str = f"NT${total_cost:,}" if isinstance(total_cost, (int, float)) else "總額未知 (null)"
 
     nodes = [f'Start [label="出發：臺北市\\n({label} | {cost_str})", fillcolor="#DEF2F1"];']
     edges = []
@@ -185,21 +281,189 @@ def build_flowchart_dot(option: Dict[str, Any]) -> str:
     """
 
 
+def render_geographic_map(option: Dict[str, Any]) -> None:
+    """使用 Stop.attraction 內的經緯度繪製真實地理地圖與動線（PyDeck）。"""
+    day_colors = [
+        [231, 76, 60, 220],    # Day 1: 紅
+        [41, 128, 185, 220],   # Day 2: 藍
+        [39, 174, 96, 220],    # Day 3: 綠
+    ]
+
+    points: List[Dict[str, Any]] = []
+    missing_coords: List[str] = []
+
+    for d_idx, day_plan in enumerate(option.get("days", [])):
+        day_date = day_plan.get("date", f"Day {d_idx + 1}")
+        color = day_colors[d_idx % len(day_colors)]
+
+        for s_idx, stop in enumerate(day_plan.get("stops", [])):
+            attr = stop.get("attraction") or {}
+            name = attr.get("name") or stop.get("attraction_id", "未命名景點")
+            lat = attr.get("latitude")
+            lon = attr.get("longitude")
+            t_range = f"{str(stop.get('start_time', ''))[:5]}–{str(stop.get('end_time', ''))[:5]}"
+
+            if lat is not None and lon is not None:
+                points.append({
+                    "day_label": f"Day {d_idx + 1} ({day_date})",
+                    "order": f"D{d_idx + 1}-{s_idx + 1}",
+                    "name": name,
+                    "district": attr.get("district", ""),
+                    "address": attr.get("address", "無地址資料"),
+                    "time": t_range,
+                    "lat": float(lat),
+                    "lon": float(lon),
+                    "color": color,
+                })
+            else:
+                missing_coords.append(f"Day {d_idx + 1}：{name}")
+
+    if missing_coords:
+        st.caption(f"⚠️ 以下景點缺少經緯度座標 (`latitude`/`longitude` 為 null)，未標記於地圖上：{'、'.join(missing_coords)}")
+
+    if not points:
+        st.info("📍 目前方案中的景點皆無經緯度資料，無法繪製地理地圖。")
+        return
+
+    avg_lat = sum(p["lat"] for p in points) / len(points)
+    avg_lon = sum(p["lon"] for p in points) / len(points)
+
+    paths_data = []
+    for d_idx, day_plan in enumerate(option.get("days", [])):
+        day_label = f"Day {d_idx + 1} ({day_plan.get('date', f'Day {d_idx + 1}')})"
+        day_pts = [p for p in points if p["day_label"] == day_label]
+        if len(day_pts) >= 2:
+            paths_data.append({
+                "day_label": day_label,
+                "path": [[p["lon"], p["lat"]] for p in day_pts],
+                "color": day_colors[d_idx % len(day_colors)],
+            })
+
+    layers = [
+        pdk.Layer(
+            "ScatterplotLayer",
+            data=points,
+            get_position="[lon, lat]",
+            get_fill_color="color",
+            get_radius=160,
+            radius_min_pixels=7,
+            radius_max_pixels=18,
+            pickable=True,
+        ),
+        pdk.Layer(
+            "TextLayer",
+            data=points,
+            get_position="[lon, lat]",
+            get_text="order",
+            get_size=13,
+            get_color=[255, 255, 255, 255],
+            get_alignment_baseline="'center'",
+        ),
+    ]
+
+    if paths_data:
+        layers.insert(
+            0,
+            pdk.Layer(
+                "PathLayer",
+                data=paths_data,
+                get_path="path",
+                get_color="color",
+                width_scale=15,
+                width_min_pixels=3,
+                pickable=False,
+            ),
+        )
+
+    deck = pdk.Deck(
+        layers=layers,
+        initial_view_state=pdk.ViewState(latitude=avg_lat, longitude=avg_lon, zoom=12.2, pitch=0),
+        tooltip={
+            "html": "<b>[{order}] {name}</b><br/>📅 {day_label} ({time})<br/>📍 {district}・{address}",
+            "style": {"backgroundColor": "#1E293B", "color": "white", "fontSize": "12px"},
+        },
+    )
+    st.pydeck_chart(deck, use_container_width=True)
+    st.caption("圖例：🔴 Day 1 ｜ 🔵 Day 2 ｜ 🟢 Day 3（滑鼠移至標記點可檢視時間與地址）")
+
+
+def _format_evidence_badge(evidence: Optional[str]) -> str:
+    """將 PriceItem.evidence 轉為易讀的中文標籤。"""
+    mapping = {
+        "verified": "✅ 已查證 (verified)",
+        "estimated": "📊 估算值 (estimated)",
+        "unknown": "❓ 未知價格 (unknown)",
+    }
+    return mapping.get(evidence or "", f"ℹ️ {evidence or '未標示'}")
+
+
+def _collect_price_metadata(option: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """從 Stop.attraction.admission (PriceItem) 收集每個 cost_ref 的證據類型、來源與說明。"""
+    meta_map: Dict[str, Dict[str, Any]] = {}
+    for day_plan in option.get("days", []):
+        for stop in day_plan.get("stops", []):
+            attr = stop.get("attraction") or {}
+            admission = attr.get("admission")
+            if isinstance(admission, dict):
+                info = {
+                    "evidence": admission.get("evidence"),
+                    "source": admission.get("source") or admission.get("source_url") or attr.get("source_url"),
+                    "fetched_at": admission.get("fetched_at") or attr.get("fetched_at"),
+                    "note": admission.get("note"),
+                    "unit": admission.get("unit"),
+                }
+                for ref_id in stop.get("cost_refs", []):
+                    meta_map[ref_id] = info
+    return meta_map
+
+
+def _extract_price_details(item: Dict[str, Any], meta_fallback: Dict[str, Any]) -> Dict[str, Any]:
+    """相容 CostLine.price 為 int/float、None 或嵌套 PriceItem dict 的情況。"""
+    raw_price = item.get("price")
+    price_obj: Dict[str, Any] = raw_price if isinstance(raw_price, dict) else {}
+    numeric_price = price_obj.get("price") if isinstance(raw_price, dict) else raw_price
+
+    return {
+        "numeric_price": numeric_price,
+        "evidence": (
+            item.get("evidence")
+            or price_obj.get("evidence")
+            or meta_fallback.get("evidence")
+            or ("unknown" if numeric_price is None else "estimated")
+        ),
+        "source": (
+            item.get("source")
+            or item.get("source_url")
+            or price_obj.get("source")
+            or price_obj.get("source_url")
+            or meta_fallback.get("source")
+        ),
+        "fetched_at": item.get("fetched_at") or price_obj.get("fetched_at") or meta_fallback.get("fetched_at"),
+        "note": item.get("note") or price_obj.get("note") or meta_fallback.get("note"),
+    }
+
+
 def render_option_details(selected_opt: Dict[str, Any]) -> None:
-    """Renders the flowchart, daily text itinerary, and cost breakdown for a selected PlanOption."""
+    """渲染單一方案的 Graphviz 流程圖、真實地理地圖、每日行程與含證據來源的費用明細。"""
     if selected_opt.get("strategy_summary"):
         st.markdown(f"**策略摘要**：{selected_opt['strategy_summary']}")
 
     for w in selected_opt.get("warnings", []):
         st.warning(f"⚠️ {w}")
 
-    # 1. Flowchart
-    st.subheader(f"🗺️ 行程動線流程圖（{selected_opt.get('label', '')}）")
-    st.graphviz_chart(build_flowchart_dot(selected_opt), use_container_width=True)
+    # 1. 動線視覺化：Graphviz 流程圖 + 真實地理地圖
+    st.subheader(f"🗺️ 行程動線與地理分布（{selected_opt.get('label', '')}）")
+    vis_col1, vis_col2 = st.columns([1.1, 1])
+    with vis_col1:
+        st.markdown("**📌 時序動線流程圖**")
+        st.graphviz_chart(build_flowchart_dot(selected_opt), use_container_width=True)
+    with vis_col2:
+        st.markdown("**🌍 景點真實地理地圖**")
+        render_geographic_map(selected_opt)
 
-    # 2. Text Itinerary & Cost Breakdown
-    st.subheader("📝 每日行程與費用拆解")
-    col_itinerary, col_budget = st.columns([2, 1])
+    # 2. 每日文字行程 & 含證據來源的費用明細
+    st.subheader("📝 每日行程與費用證據明細")
+    col_itinerary, col_budget = st.columns([1.5, 1.3])
 
     with col_itinerary:
         with st.container(border=True):
@@ -215,13 +479,22 @@ def render_option_details(selected_opt: Dict[str, Any]) -> None:
                     attr_name = attr.get("name", stop.get("attraction_id"))
                     district = attr.get("district", "")
                     t_range = f"{str(stop.get('start_time', ''))[:5]}–{str(stop.get('end_time', ''))[:5]}"
+
+                    adm = attr.get("admission")
+                    adm_tag = ""
+                    if isinstance(adm, dict):
+                        ev_badge = _format_evidence_badge(adm.get("evidence"))
+                        adm_p = adm.get("price")
+                        price_txt = f"NT${adm_p:,}" if isinstance(adm_p, (int, float)) else "未知"
+                        adm_tag = f"｜門票：{price_txt}（{ev_badge}）"
+
                     st.markdown(
-                        f"- **`{t_range}` {attr_name}**（{district}・{stop.get('duration_minutes', 0)} 分鐘）：{stop.get('activity', '')}"
+                        f"- **`{t_range}` {attr_name}**（{district}・{stop.get('duration_minutes', 0)} 分鐘）：{stop.get('activity', '')}{adm_tag}"
                     )
 
     with col_budget:
         with st.container(border=True):
-            st.markdown("#### 💰 分類費用 (TWD)")
+            st.markdown("#### 💰 分類費用總覽 (TWD)")
             cb = selected_opt.get("cost_breakdown", {})
             cat_names = {
                 "admission": "門票 (admission)",
@@ -232,39 +505,216 @@ def render_option_details(selected_opt: Dict[str, Any]) -> None:
             }
             for cat_key, cat_label in cat_names.items():
                 val = cb.get(cat_key)
-                val_str = f"NT$ {val:,}" if val is not None else "未知 (null)"
+                val_str = f"NT$ {val:,}" if isinstance(val, (int, float)) else "未知 (null)"
                 st.write(f"- {cat_label}：{val_str}")
 
             st.divider()
             tot_val = selected_opt.get("total_cost_twd")
             rem_val = selected_opt.get("remaining_budget_twd")
-            st.markdown(f"**總計花費：{f'NT$ {tot_val:,}' if tot_val is not None else '未知 (null)'}**")
-            st.markdown(f"**剩餘預算：{f'NT$ {rem_val:,}' if rem_val is not None else '未知 (null)'}**")
+            st.markdown(f"**總計花費：{f'NT$ {tot_val:,}' if isinstance(tot_val, (int, float)) else '未知 (null)'}**")
+            st.markdown(f"**剩餘預算：{f'NT$ {rem_val:,}' if isinstance(rem_val, (int, float)) else '未知 (null)'}**")
 
-            with st.expander("查看逐項費用明細 (cost_items)"):
-                for item in selected_opt.get("cost_items", []):
+        with st.container(border=True):
+            st.markdown("#### 🧾 逐項價格證據與資料來源")
+            price_meta_map = _collect_price_metadata(selected_opt)
+            cost_items = selected_opt.get("cost_items", [])
+
+            if not cost_items:
+                st.caption("無逐項費用明細。")
+            else:
+                for item in cost_items:
+                    item_id = item.get("id", "")
                     sub = item.get("subtotal_twd")
-                    sub_s = f"NT${sub:,}" if sub is not None else "null"
-                    st.caption(f"• [{item.get('id')}] {item.get('label')} × {item.get('quantity')} = {sub_s}")
+                    sub_s = f"NT$ {sub:,}" if isinstance(sub, (int, float)) else "未知 (null)"
+                    qty = item.get("quantity", 1)
+
+                    details = _extract_price_details(item, price_meta_map.get(item_id, {}))
+                    unit_price = details["numeric_price"]
+                    badge = _format_evidence_badge(details["evidence"])
+
+                    if isinstance(unit_price, (int, float)):
+                        price_detail = f"單價 NT${unit_price:,} × {qty}"
+                    else:
+                        price_detail = f"單價未知 × {qty}"
+
+                    st.markdown(f"**{item.get('label', item_id)}**：`{sub_s}`（{price_detail}）")
+                    st.caption(f"證據等級：{badge}")
+
+                    if details["source"]:
+                        st.caption(f"🔗 資料來源：{details['source']}")
+                    if details["fetched_at"]:
+                        st.caption(f"🕒 查閱時間：{details['fetched_at']}")
+                    if details["note"]:
+                        st.caption(f"📝 備註/假設：{details['note']}")
+                    st.markdown("---")
+
+
+def _extract_option_attractions(resp: Optional[Dict[str, Any]], option_id: str) -> List[str]:
+    """依序提取指定方案的景點名稱清單（供前後路線箭頭比對）。"""
+    if not resp:
+        return []
+    for opt in resp.get("options", []):
+        if opt.get("option_id") == option_id:
+            names: List[str] = []
+            for d in opt.get("days", []):
+                for s in d.get("stops", []):
+                    attr = s.get("attraction") or {}
+                    names.append(attr.get("name") or s.get("attraction_id", "未命名"))
+            return names
+    return []
+
+
+def _build_attraction_lookup(
+    current_resp: Dict[str, Any],
+    previous_resp: Optional[Dict[str, Any]] = None,
+) -> Dict[str, str]:
+    """建立 attraction_id -> 景點名稱 對照表。"""
+    lookup: Dict[str, str] = {}
+    for resp in (previous_resp, current_resp):
+        if not resp:
+            continue
+        for opt in resp.get("options", []):
+            for day_plan in opt.get("days", []):
+                for stop in day_plan.get("stops", []):
+                    attr_id = stop.get("attraction_id")
+                    attr = stop.get("attraction") or {}
+                    attr_name = attr.get("name")
+                    if attr_id and attr_name:
+                        lookup[attr_id] = attr_name
+    return lookup
+
+
+def render_revision_arrow_comparison(
+    current_ver: Dict[str, Any],
+    previous_ver: Dict[str, Any],
+    is_latest_revision: bool = False,
+) -> None:
+    """
+    使用明確的箭頭 (➔) 連接「微調前」與「微調後」的條件、總費用與景點變化。
+    """
+    curr_resp = current_ver["response_dict"]
+    prev_resp = previous_ver["response_dict"]
+    curr_req = current_ver["request_dict"]
+    prev_req = previous_ver["request_dict"]
+    revision = curr_resp.get("revision") or {}
+
+    header_badge = "🏆 最新微調結果對照" if is_latest_revision else "🔄 微調前後對照"
+    with st.container(border=True):
+        st.markdown(
+            f"### {header_badge}：`{prev_resp.get('request_id')}` "
+            f"<span class='arrow-badge'>➔</span> `{curr_resp.get('request_id')}`",
+            unsafe_allow_html=True,
+        )
+        if revision.get("summary"):
+            st.info(revision["summary"])
+
+        # 1. 輸入條件變更對照（前一次 ➔ 這一次）
+        cond_diffs = []
+        if prev_req.get("budget_twd") != curr_req.get("budget_twd"):
+            cond_diffs.append(f"預算：NT${prev_req.get('budget_twd'):,} ➔ NT${curr_req.get('budget_twd'):,}")
+        if prev_req.get("days") != curr_req.get("days"):
+            cond_diffs.append(f"天數：{prev_req.get('days')} 天 ➔ {curr_req.get('days')} 天")
+        if prev_req.get("party_size") != curr_req.get("party_size"):
+            cond_diffs.append(f"人數：{prev_req.get('party_size')} 人 ➔ {curr_req.get('party_size')} 人")
+        if prev_req.get("pace") != curr_req.get("pace"):
+            cond_diffs.append(f"節奏：{prev_req.get('pace')} ➔ {curr_req.get('pace')}")
+        if prev_req.get("transport_mode") != curr_req.get("transport_mode"):
+            cond_diffs.append(f"交通：{prev_req.get('transport_mode')} ➔ {curr_req.get('transport_mode')}")
+        if prev_req.get("preferences") != curr_req.get("preferences"):
+            cond_diffs.append(f"偏好：{', '.join(prev_req.get('preferences', []))} ➔ {', '.join(curr_req.get('preferences', []))}")
+
+        if cond_diffs:
+            st.markdown("**⚙️ 條件調整：** " + " ｜ ".join(cond_diffs))
+
+        # 2. 各方案（經濟型 / 均衡型）箭頭連接前後結果
+        attr_lookup = _build_attraction_lookup(curr_resp, prev_resp)
+        changes = revision.get("changes") or {}
+
+        # 整理每個 option 的前後資料
+        opt_ids = [o.get("option_id") for o in curr_resp.get("options", [])] or ["economy", "balanced"]
+        opt_label_map = {"economy": "經濟型 (economy)", "balanced": "均衡型 (balanced)"}
+
+        cols = st.columns(len(opt_ids))
+        for col, opt_id in zip(cols, opt_ids):
+            with col:
+                st.markdown(f"#### {opt_label_map.get(opt_id, opt_id)}")
+
+                # 取得該方案的變化字典（相容 dict 或 list 格式）
+                chg: Dict[str, Any] = {}
+                if isinstance(changes, dict) and isinstance(changes.get(opt_id), dict):
+                    chg = changes[opt_id]
+                elif isinstance(changes, list):
+                    for item in changes:
+                        if isinstance(item, dict) and item.get("option_id") == opt_id:
+                            chg = item
+                            break
+
+                prev_opt = next((o for o in prev_resp.get("options", []) if o.get("option_id") == opt_id), {})
+                curr_opt = next((o for o in curr_resp.get("options", []) if o.get("option_id") == opt_id), {})
+
+                old_tot = chg.get("old_total_cost_twd") if chg.get("old_total_cost_twd") is not None else prev_opt.get("total_cost_twd")
+                new_tot = chg.get("new_total_cost_twd") if chg.get("new_total_cost_twd") is not None else curr_opt.get("total_cost_twd")
+                diff_tot = chg.get("cost_difference_twd")
+                if diff_tot is None and isinstance(old_tot, (int, float)) and isinstance(new_tot, (int, float)):
+                    diff_tot = new_tot - old_tot
+
+                old_s = f"NT${old_tot:,}" if isinstance(old_tot, (int, float)) else "未知"
+                new_s = f"NT${new_tot:,}" if isinstance(new_tot, (int, float)) else "未知"
+                diff_s = f"（差額 {diff_tot:+,} TWD）" if isinstance(diff_tot, (int, float)) else ""
+
+                st.markdown(
+                    f"""
+                    <div class="diff-arrow-box">
+                        <div><b>💰 總花費變化：</b></div>
+                        <div style="font-size: 1.05rem; margin-top: 4px;">
+                            <span>{old_s}</span>
+                            <span class="arrow-badge">➔</span>
+                            <span><b>{new_s}</b> {diff_s}</span>
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+                # 景點變更：優先讀取 revision.changes 的增減 ID，若無則直接比對前後景點清單
+                added_ids = chg.get("added_attraction_ids") or chg.get("added_attractions") or []
+                removed_ids = chg.get("removed_attraction_ids") or chg.get("removed_attractions") or []
+
+                prev_names = _extract_option_attractions(prev_resp, opt_id)
+                curr_names = _extract_option_attractions(curr_resp, opt_id)
+
+                if added_ids or removed_ids:
+                    removed_display = "、".join([attr_lookup.get(rid, rid) for rid in removed_ids]) or "無移除"
+                    added_display = "、".join([attr_lookup.get(aid, aid) for aid in added_ids]) or "無新增"
+                    st.markdown(f"**📍 景點替換：** :red[{removed_display}] **➔** :green[{added_display}]")
+                else:
+                    prev_route = " → ".join(prev_names) if prev_names else "無"
+                    curr_route = " → ".join(curr_names) if curr_names else "無"
+                    st.markdown(f"**📍 路線變化：**\n- 調整前：{prev_route}\n- **➔ 調整後：{curr_route}**")
 
 
 def render_response_section(
-    current_entry: Optional[Dict[str, Any]],
+    trip_group: Optional[Dict[str, Any]],
+    current_rev_idx: Optional[int],
     live_request_draft: Dict[str, Any],
 ) -> None:
-    """Renders the debug request line, status banners, option selector, and validation/trace JSON."""
+    """
+    渲染 Debug 請求資訊、微調前後箭頭對照、方案切換與驗證檢視器。
+    """
     st.divider()
 
-    if current_entry is None:
+    if trip_group is None or current_rev_idx is None:
         st.code(f"DEBUG | Live Form TripRequest Draft: {live_request_draft}", language="json")
-        st.markdown("👈 請在上方設定旅遊條件並點擊「**生成新規劃 (plan_trip)**」開始。")
+        st.markdown("👈 請在上方設定旅遊條件並點擊「**開啟新旅程規劃 (plan_trip)**」開始。")
         return
 
-    req_d = current_entry["request_dict"]
-    resp = current_entry["response_dict"]
+    versions = trip_group["versions"]
+    current_ver = versions[current_rev_idx]
+    req_d = current_ver["request_dict"]
+    resp = current_ver["response_dict"]
 
-    # Debug line for current request
-    st.code(f"DEBUG | TripRequest: {req_d}", language="json")
+    # Debug 資訊列：顯示當前版本 TripRequest
+    st.code(f"DEBUG | TripRequest ({trip_group['base_label']} - v{current_rev_idx}): {req_d}", language="json")
 
     if resp.get("data_mode") == "mock":
         st.info("🧪 目前顯示為測試模擬資料 (`data_mode: mock`)，景點與價格僅供介面測試。")
@@ -275,18 +725,20 @@ def render_response_section(
     elif status == "partial":
         st.warning(f"⚠️ 部分規劃完成 [{resp.get('error_code', 'PARTIAL')}]：{resp.get('message', '')}")
 
-    revision = resp.get("revision")
-    if revision:
-        with st.container(border=True):
-            st.markdown(f"**🔄 修訂紀錄（源自 `{revision.get('previous_request_id')}`）**：{revision.get('summary', '')}")
-            changes = revision.get("changes")
-            if changes:
-                st.json(changes, expanded=False)
+    # 若目前檢視的是微調版本 (current_rev_idx > 0)，或該旅程有微調且目前在最後一次微調上，顯示與前一次的箭頭差異
+    if current_rev_idx > 0:
+        previous_ver = versions[current_rev_idx - 1]
+        is_latest = (current_rev_idx == len(versions) - 1)
+        render_revision_arrow_comparison(
+            current_ver=current_ver,
+            previous_ver=previous_ver,
+            is_latest_revision=is_latest,
+        )
 
     comparison = resp.get("comparison") or {}
     if comparison.get("summary"):
         diff_val = comparison.get("cost_difference_twd")
-        diff_str = f"NT${diff_val:,}" if diff_val is not None else "未知 (null)"
+        diff_str = f"NT${diff_val:,}" if isinstance(diff_val, (int, float)) else "未知 (null)"
         st.caption(
             f"Request ID: `{resp.get('request_id')}` | Status: `{status}` | "
             f"雙方案差額 (均衡−經濟): {diff_str} | {comparison.get('summary')}"
@@ -298,8 +750,8 @@ def render_response_section(
             opt = options[i]
             tot = opt.get("total_cost_twd")
             rem = opt.get("remaining_budget_twd")
-            tot_s = f"NT${tot:,}" if tot is not None else "未知 (null)"
-            rem_s = f"NT${rem:,}" if rem is not None else "未知 (null)"
+            tot_s = f"NT${tot:,}" if isinstance(tot, (int, float)) else "未知 (null)"
+            rem_s = f"NT${rem:,}" if isinstance(rem, (int, float)) else "未知 (null)"
             return f"{opt.get('label', opt.get('option_id'))}（總花費 {tot_s} / 餘額 {rem_s}）"
 
         selected_opt_idx = st.radio(
