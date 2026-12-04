@@ -42,11 +42,17 @@ def build_planner(model, evidence, request, run_config, output_mode='schema'):
     """Travel Planner's delegation phase; never feed researcher prose to its tool loop."""
     from agents import Agent, Runner, function_tool, ModelSettings
     delegated = 0
+    research_retry_used = False
+
+    def autonomous_search_succeeded():
+        return any(e.agent == "Data Researcher" and e.action == "tool_call"
+                   and e.tool == "search_attractions" and e.status == "success"
+                   for e in evidence.trace)
 
     @function_tool
     async def research_trip(task: str) -> str:
         """Delegate research to the independent Data Researcher agent."""
-        nonlocal delegated
+        nonlocal delegated, research_retry_used
         if delegated >= 2:
             return '研究委派已達上限。'
         delegated += 1
@@ -55,13 +61,37 @@ def build_planner(model, evidence, request, run_config, output_mode='schema'):
         try:
             # A fresh researcher keeps the bounded tool-round counter per delegation.
             researcher = build_researcher(model, evidence, request)
-            await Runner.run(researcher, request.model_dump_json()+'\n任務：'+task,
+            await Runner.run(researcher, request.model_dump_json()+'\n任務：'+task+
+                             '\n即使是舊行程修改，本輪仍須自主使用 search_attractions 取得目前景點證據；不能只回覆文字或沿用舊行程。',
                              max_turns=MAX_RESEARCH_TURNS, run_config=run_config)
         except Exception as exc:
             record(evidence.trace, 'Data Researcher', 'run', 'error', type(exc).__name__)
             record(evidence.trace, 'Travel Planner', 'delegate', 'error', tool='research_trip')
             return '研究代理執行失敗。'
         record(evidence.trace, 'Data Researcher', 'run', 'success')
+        # A normal SDK return does not prove any tools ran. Retry once per request
+        # with a clean research task, keeping auto tool choice and honest provenance.
+        if (not autonomous_search_succeeded() and not research_retry_used
+                and evidence.calls < MAX_TOOL_CALLS):
+            research_retry_used = True
+            record(evidence.trace, 'Research Coordinator', 'autonomous_search_retry', 'started',
+                   '研究代理未完成自主景點查詢；重新委派一次')
+            record(evidence.trace, 'Data Researcher', 'run', 'started', '重新研究')
+            try:
+                researcher = build_researcher(model, evidence, request)
+                await Runner.run(researcher, request.model_dump_json()+
+                                 '\n重新研究目前需求。請先自行選擇 search_attractions 工具，'
+                                 '使用需求中的 preferences、limit=20 查詢景點；再按需查詢每日天氣。'
+                                 '不可只輸出文字，不可假設已有舊行程的資料。',
+                                 max_turns=MAX_RESEARCH_TURNS, run_config=run_config)
+            except Exception as exc:
+                record(evidence.trace, 'Data Researcher', 'run', 'error', type(exc).__name__)
+            else:
+                record(evidence.trace, 'Data Researcher', 'run', 'success')
+            found = autonomous_search_succeeded()
+            record(evidence.trace, 'Research Coordinator', 'autonomous_search_retry',
+                   'success' if found else 'partial',
+                   '自主景點查詢已完成' if found else '仍缺自主景點查詢；由程式按原流程補查')
         record(evidence.trace, 'Travel Planner', 'delegate', 'success', tool='research_trip')
         # Only return a status. Actual tool evidence is transferred by Python.
         return '研究階段完成。'

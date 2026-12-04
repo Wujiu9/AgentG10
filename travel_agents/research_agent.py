@@ -43,6 +43,7 @@ def build_researcher(model, evidence, request):
         instructions=(
             '你是資料研究代理。依委派任務自主選擇工具。優先以 search_attractions '
             '查詢最多 20 個符合偏好的候選景點，再用 get_weather 逐日查詢旅遊日期。'
+            '每次新規劃或重新規劃都要實際呼叫景點搜尋工具，不可只產生研究摘要。'
             '景點資料已有 admission 欄位時不要重複查價；只有缺漏才需要 get_price_info。'
             '不要反覆查詢同一項目，不要逐一重查所有候選景點票價。'
             '有候選景點及每日天氣紀錄後即可結束；天氣 unavailable 也代表已查詢，'
