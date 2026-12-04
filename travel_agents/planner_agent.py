@@ -161,7 +161,7 @@ def preflight_evidence(evidence, request):
         raise FeasibilityError(report['code'], report['message'])
 
 
-def evidence_payload(evidence, request=None):
+def evidence_payload(evidence, request=None, *, selectable_only=False):
     """Send compact factual evidence, not the researcher's free-form summary or reasoning."""
     candidates=[]
     for a in evidence.attractions.values():
@@ -171,15 +171,30 @@ def evidence_payload(evidence, request=None):
               'admission_twd':p.amount_twd,'admission_unit':p.unit}
         if request is not None:
             item['group_admission_twd']=group_admission(p,request)
+        if selectable_only and request is not None and item['group_admission_twd'] is None:
+            continue
         candidates.append(item)
     if request is not None:
         candidates.sort(key=lambda a:(a['group_admission_twd'] is None,a['group_admission_twd'] or 0))
         limits=budget_limits(request)
     else:
         limits=None
-    return json.dumps({'budget_limits':limits,'attractions':candidates,
-                       'weather':[{'date':str(w.date),'condition':w.condition,'status':w.status}
-                                  for w in evidence.weather.values()]}, ensure_ascii=False, separators=(',',':'))
+    payload={'budget_limits':limits,'attractions':candidates,
+             'weather':[{'date':str(w.date),'condition':w.condition,'status':w.status}
+                        for w in evidence.weather.values()]}
+    if selectable_only and request is not None:
+        from datetime import timedelta
+        payload['allowed_ids_by_day']={}
+        for i in range(request.days):
+            day=request.start_date+timedelta(days=i)
+            rain=request.weather_override is not None and day==request.weather_override.date
+            payload['allowed_ids_by_day'][str(i)]=[a['id'] for a in candidates
+                                                   if not rain or a['indoor'] is True]
+        if request.weather_override:
+            day=str(request.weather_override.date)
+            payload['weather']=[w for w in payload['weather'] if w['date']!=day]
+            payload['weather'].append({'date':day,'condition':'rain','status':'scenario'})
+    return json.dumps(payload, ensure_ascii=False, separators=(',',':'))
 
 
 def run_candidate(delegator, model, evidence, request, run_config, output_mode, prompt):
@@ -201,7 +216,7 @@ def run_candidate(delegator, model, evidence, request, run_config, output_mode, 
     planner=build_itinerary_agent(model, output_mode)
     record(evidence.trace, 'Travel Planner', 'draft', 'started', '獨立行程生成階段')
     try:
-        result=Runner.run_sync(planner, prompt+'\n已取得的景點與天氣證據：'+evidence_payload(evidence,request)+'\n預算硬限制：各方案所選景點 group_admission_twd 加總不可超過該方案 admission_cap_twd。group_admission_twd 已乘人數，不可再乘。null 不可選。優先保留符合預算的舊景點；不足時改選免費或低價景點，或減少停留數（每日至少一處）。不得為保留舊行程而超預算。',
+        result=Runner.run_sync(planner, prompt+'\n已取得的景點與天氣證據：'+evidence_payload(evidence,request,selectable_only=True)+'\n每日硬限制：每個 day_index 只能選 allowed_ids_by_day 對應清單內的 ID；舊行程及修正回饋只供參考，不是可選清單。雨天當日只能選有已知票價且 indoor=true 的景點；不必維持原停留數，每日至少一處即可。\n預算硬限制：各方案所選景點 group_admission_twd 加總不可超過該方案 admission_cap_twd。group_admission_twd 已乘人數，不可再乘。null 不可選。優先保留符合預算的舊景點；不足時改選免費或低價景點，或減少停留數（每日至少一處）。不得為保留舊行程而超預算。',
                                max_turns=1, run_config=run_config)
     except Exception as exc:
         record(evidence.trace, 'Travel Planner', 'draft', 'error', type(exc).__name__)

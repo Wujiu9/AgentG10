@@ -5,7 +5,7 @@ from uuid import uuid4
 from core.contracts import TripRequest, PlanningResponse, ValidationResult, ValidationIssue
 from core.tracing import record
 from core.feasibility import FeasibilityError
-from core.planning import assemble, compare, revision, budget_feedback, trim_optional_stops
+from core.planning import assemble, compare, revision, budget_feedback, trim_optional_stops, prune_ineligible_rain_revision
 from travel_agents.tool_adapters import Evidence
 from travel_agents.planner_agent import parse_draft, build_planner, run_candidate
 
@@ -91,6 +91,23 @@ def _run(request, previous=None):
                         record(trace,'Budget Coordinator','budget_diagnostics','partial',
                                json.dumps(details,ensure_ascii=False,separators=(',',':')))
                     codes={i.code for i in v.issues if i.severity=='error'}
+                    # On a rain revision, drop only ineligible optional stops if
+                    # every day stays nonempty. All normal validation still applies.
+                    if (not repair_pass and previous is not None and request.weather_override
+                        and codes & {'UNKNOWN_PRICE','RAIN_OUTDOOR'}
+                        and codes <= {'UNKNOWN_PRICE','RAIN_OUTDOOR','COST_INVALID'}):
+                        cleaned,changes=prune_ineligible_rain_revision(draft,request,evidence)
+                        if cleaned is not None:
+                            record(trace,'Constraint Coordinator','prune_ineligible_stops','started',
+                                   json.dumps(changes,ensure_ascii=False,separators=(',',':')))
+                            repaired_plans=assemble(cleaned,request,evidence)
+                            affected={c['option_id'] for c in changes}
+                            for p in repaired_plans:
+                                if p.option_id in affected:
+                                    p.warnings.append('程式移除票價不明或雨天不適合的景點，保留其餘 AI 規劃；請確認減少後的停留數。')
+                            draft,plans=cleaned,repaired_plans
+                            record(trace,'Constraint Coordinator','prune_ineligible_stops','success','已重算費用，仍須完整驗證')
+                            continue
                     # Only a budget-driven revision with otherwise valid, known-cost
                     # candidates qualifies. All other failures retain the model retry.
                     if (repair_pass or previous is None or not codes or
@@ -112,6 +129,17 @@ def _run(request, previous=None):
                 last=v
                 repair=budget_feedback(plans,request)
                 feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n已查詢景點：'+json.dumps([{'id':a.id,'tags':a.tags,'indoor':a.indoor} for a in evidence.attractions.values()],ensure_ascii=False)
+                if request.weather_override:
+                    invalid=[]
+                    for opt in draft.options:
+                        for day in opt.days:
+                            if day.day_index!=(request.weather_override.date-request.start_date).days:
+                                continue
+                            for stop in day.stops:
+                                a=evidence.attractions[stop.attraction_id]
+                                if a.indoor is not True:
+                                    invalid.append({'option_id':opt.option_id,'day_index':day.day_index,'id':a.id})
+                    feedback+='\\n模擬雨天不合格停留（必須移除或換為當日 allowed_ids_by_day 內的景點）：'+json.dumps(invalid,ensure_ascii=False)
                 if repair:
                     feedback+='\nPython 實算超預算或未知費用的方案（不是估計）：'+json.dumps(repair,ensure_ascii=False,separators=(',',':'))+'\n只修正不合格方案的超支或未知票價：依 group_admission_twd 選免費或較低價替代，至少減少 minimum_reduction_twd，必要時刪除多餘景點；保留其他可行內容並重新輸出完整雙方案。'
             except (ValueError, KeyError):

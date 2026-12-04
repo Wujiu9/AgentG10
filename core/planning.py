@@ -109,6 +109,38 @@ def trim_optional_stops(draft, plans, request, evidence):
     return (repaired,changes) if changes else (None,[])
 
 
+def prune_ineligible_rain_revision(draft, request, evidence):
+    """Remove only ineligible optional stops; never fill a day with invented data.
+
+    The caller must reassemble and run the full validator. If any day would
+    become empty, leave the draft untouched and let the model retry.
+    """
+    if request.weather_override is None:
+        return None, []
+    repaired=draft.model_copy(deep=True)
+    changes=[]
+    for option in repaired.options:
+        for day in option.days:
+            rain=request.start_date+timedelta(days=day.day_index)==request.weather_override.date
+            kept=[]
+            for stop in day.stops:
+                a=evidence.attractions[stop.attraction_id]
+                reasons=[]
+                if group_admission(admission_price(evidence,a),request) is None:
+                    reasons.append('UNKNOWN_PRICE')
+                if rain and a.indoor is not True:
+                    reasons.append('RAIN_OUTDOOR')
+                if reasons:
+                    changes.append({'option_id':option.option_id,'day_index':day.day_index,
+                                    'id':a.id,'reasons':reasons})
+                else:
+                    kept.append(stop)
+            if not kept:
+                return None, []
+            day.stops=kept
+    return (repaired,changes) if changes else (None,[])
+
+
 def assemble(draft,request,evidence):
     plans=[]
     for option in draft.options:
