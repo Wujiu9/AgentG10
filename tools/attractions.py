@@ -23,21 +23,23 @@ TAIPEI_DISTRICTS = {
 INDOOR_KEYWORDS = (
     "博物館", "美術館", "紀念館", "藝文", "文化館", "圖書館", "天文館",
     "科教館", "展覽", "書局", "百貨", "商場", "故事館", "室內", "戲院",
+    "探索館", "藝術館", "文化中心", "文創園區", "歷史街區", "紀念堂", "大巨蛋",
+    "音樂中心", "表演藝術中心", "文學森林", "設計館", "偶戲館",
 )
 OUTDOOR_KEYWORDS = (
     "公園", "步道", "河濱", "動物園", "山", "瀑布", "溫泉區", "老街",
-    "夜市", "廣場", "碼頭", "親水", "風景區", "園區", "花園", "植物園",
+    "夜市", "廣場", "碼頭", "親水", "風景區", "花園", "植物園", "古道",
 )
 
 PREFERENCE_ALIASES: dict[str, tuple[str, ...]] = {
-    "文化": ("文化", "歷史", "古蹟", "博物館", "美術館", "紀念館", "廟", "藝文", "寺"),
-    "歷史文化": ("文化", "歷史", "古蹟", "博物館", "紀念館", "老街", "廟", "寺"),
+    "文化": ("文化", "歷史", "古蹟", "博物館", "美術館", "紀念館", "紀念堂", "廟", "藝文", "寺", "文創", "街區"),
+    "歷史文化": ("文化", "歷史", "古蹟", "博物館", "紀念館", "紀念堂", "老街", "廟", "寺", "街區"),
     "美食": ("美食", "夜市", "小吃", "餐廳", "商圈", "市場", "咖啡", "茶"),
-    "室內": ("室內", "博物館", "美術館", "紀念館", "展覽", "藝文", "科教館", "天文館"),
+    "室內": ("室內", "博物館", "美術館", "紀念館", "紀念堂", "展覽", "藝文", "科教館", "天文館", "圖書館", "文創", "探索館"),
     "戶外": ("戶外", "公園", "步道", "自然", "風景", "山", "動物園", "河濱", "夜市"),
     "自然": ("自然", "公園", "步道", "山", "風景", "生態", "植物園", "動物園"),
-    "購物": ("購物", "商圈", "百貨", "市集", "夜市"),
-    "親子": ("親子", "動物園", "科教館", "天文館", "兒童", "公園"),
+    "購物": ("購物", "商圈", "百貨", "市集", "夜市", "大巨蛋"),
+    "親子": ("親子", "動物園", "科教館", "天文館", "兒童", "公園", "偶戲館", "探索館"),
 }
 
 
@@ -75,6 +77,9 @@ def _infer_indoor(name: str, tags: list[str], intro: str = "") -> bool | None:
         return True
     if has_outdoor and not has_indoor:
         return False
+    # 若名稱本身明確屬於室內館舍，優先判定為室內
+    if any(k in name for k in ("博物館", "美術館", "紀念館", "紀念堂", "圖書館", "探索館", "藝術館", "科教館", "天文館")):
+        return True
     return None
 
 
@@ -139,7 +144,7 @@ def _normalize_raw_item(item: dict[str, Any], fetched_at: datetime) -> Attractio
 
     from tools.prices import lookup_verified_admission
 
-    admission = lookup_verified_admission(f"taipei_{raw_id}", name)
+    admission = lookup_verified_admission(f"taipei_{raw_id}", name, source_url=source_url)
 
     return Attraction(
         id=f"taipei_{raw_id}",
@@ -157,7 +162,7 @@ def _normalize_raw_item(item: dict[str, Any], fetched_at: datetime) -> Attractio
     )
 
 
-def _fetch_from_api(pages: int = 2, timeout: int = 10) -> list[Attraction]:
+def _fetch_from_api(pages: int = 5, timeout: int = 10) -> list[Attraction]:
     fetched_at = _now_taipei()
     results: list[Attraction] = []
     seen_ids: set[str] = set()
@@ -249,12 +254,20 @@ def search_attractions(
     attractions: list[Attraction] = []
     api_error: ToolError | None = None
 
-    try:
-        attractions = _fetch_from_api(pages=2)
-        if attractions:
-            save_attractions_cache(attractions, cache_path)
-    except ToolError as exc:
-        api_error = exc
+    if force_refresh or not cache_path.exists():
+        try:
+            attractions = _fetch_from_api(pages=5)
+            if attractions:
+                save_attractions_cache(attractions, cache_path)
+        except ToolError as exc:
+            api_error = exc
+    else:
+        try:
+            attractions = _fetch_from_api(pages=5)
+            if attractions:
+                save_attractions_cache(attractions, cache_path)
+        except ToolError as exc:
+            api_error = exc
 
     if not attractions:
         if allow_cache_fallback and cache_path.exists():
@@ -264,10 +277,23 @@ def search_attractions(
         else:
             return []
 
+    # 優先排序具有已查證票價的候選景點，方便 AI 規劃出價格明確的方案
     clean_prefs = [p.strip() for p in preferences if p and p.strip()]
     if not clean_prefs or clean_prefs == ["一般遊覽"]:
-        return attractions[:limit]
+        ordered = sorted(
+            attractions,
+            key=lambda a: (1 if (a.admission and a.admission.evidence == "verified") else 0),
+            reverse=True,
+        )
+        return ordered[:limit]
 
-    scored = [(_score_attraction(a, clean_prefs), a) for a in attractions]
-    matched = [a for s, a in sorted(scored, key=lambda x: x[0], reverse=True) if s > 0]
+    scored = [
+        (
+            _score_attraction(a, clean_prefs),
+            1 if (a.admission and a.admission.evidence == "verified") else 0,
+            a,
+        )
+        for a in attractions
+    ]
+    matched = [a for s, _v, a in sorted(scored, key=lambda x: (x[0], x[1]), reverse=True) if s > 0]
     return matched[:limit]
