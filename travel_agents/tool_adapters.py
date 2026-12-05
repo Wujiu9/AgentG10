@@ -3,6 +3,9 @@ from core.contracts import Attraction, WeatherInfo, PriceItem
 from core.tracing import record
 import json
 
+MAX_TOOL_CALLS = 45
+
+
 class Evidence:
     def __init__(self, tools, trace):
         self.tools, self.trace = tools, trace
@@ -11,7 +14,7 @@ class Evidence:
         self.research_ready = False
 
     def call(self, name, *args, origin="Data Researcher"):
-        if self.calls >= 45:
+        if self.calls >= MAX_TOOL_CALLS:
             return json.dumps({'error':'TOOL_LIMIT'})
         self.calls += 1
         record(self.trace,origin,'tool_call','started',tool=name)

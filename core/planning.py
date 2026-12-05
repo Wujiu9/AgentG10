@@ -24,10 +24,27 @@ def fixed_cost_lines(request, option_id):
     ]
 
 def admission_price(evidence, attraction):
+    """Resolve one usable ticket without letting an inconclusive lookup erase verified evidence."""
+    def usable(p):
+        return p is not None and p.category=='admission' and p.unit in ('person','group')
+    def unknown():
+        return PriceItem(category='admission',amount_twd=None,unit='person',evidence='unknown',note='票價缺漏或計價方式不明')
+
+    cached=attraction.admission
     prices=evidence.prices.get(attraction.id)
-    if prices is None: prices=[attraction.admission] if attraction.admission else []
+    if prices is None:
+        return cached if usable(cached) else unknown()
     tickets=[p for p in prices if p.category=='admission']
-    return tickets[0] if len(tickets)==1 and tickets[0].unit in ('person','group') else PriceItem(category='admission',amount_twd=None,unit='person',evidence='unknown',note='票價缺漏或計價方式不明')
+    verified_cache=usable(cached) and cached.evidence=='verified'
+    if not tickets:
+        return cached if verified_cache else unknown()
+    # Multiple admission records or unsupported units are ambiguous, not missing data.
+    if len(tickets)!=1 or not usable(tickets[0]):
+        return unknown()
+    queried=tickets[0]
+    if verified_cache and queried.evidence in ('unknown','estimated'):
+        return cached
+    return queried
 
 def group_admission(price, request):
     return None if price.amount_twd is None else price.amount_twd*(request.party_size if price.unit=='person' else 1)
@@ -89,6 +106,38 @@ def trim_optional_stops(draft, plans, request, evidence):
             total-=price
         changes.append({'option_id':option.option_id,'before_twd':before,
                         'after_twd':total,'removed':removed})
+    return (repaired,changes) if changes else (None,[])
+
+
+def prune_ineligible_rain_revision(draft, request, evidence):
+    """Remove only ineligible optional stops; never fill a day with invented data.
+
+    The caller must reassemble and run the full validator. If any day would
+    become empty, leave the draft untouched and let the model retry.
+    """
+    if request.weather_override is None:
+        return None, []
+    repaired=draft.model_copy(deep=True)
+    changes=[]
+    for option in repaired.options:
+        for day in option.days:
+            rain=request.start_date+timedelta(days=day.day_index)==request.weather_override.date
+            kept=[]
+            for stop in day.stops:
+                a=evidence.attractions[stop.attraction_id]
+                reasons=[]
+                if group_admission(admission_price(evidence,a),request) is None:
+                    reasons.append('UNKNOWN_PRICE')
+                if rain and a.indoor is not True:
+                    reasons.append('RAIN_OUTDOOR')
+                if reasons:
+                    changes.append({'option_id':option.option_id,'day_index':day.day_index,
+                                    'id':a.id,'reasons':reasons})
+                else:
+                    kept.append(stop)
+            if not kept:
+                return None, []
+            day.stops=kept
     return (repaired,changes) if changes else (None,[])
 
 

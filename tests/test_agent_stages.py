@@ -22,7 +22,10 @@ def harness(monkeypatch):
             calls.append(('research',prompt,kwargs))
             if behavior['research_fail']:
                 raise RuntimeError('private exception')
-            if behavior['research_search']:
+            search = behavior['research_search']
+            if isinstance(search, list):
+                search = search.pop(0)
+            if search:
                 e.call('search_attractions', [], 20)
             return SimpleNamespace(final_output='call search_attractions again <think>not evidence</think>')
         @staticmethod
@@ -123,3 +126,31 @@ def test_acceptance_does_not_count_coordinator_as_autonomous():
     record(r.trace,'Research Coordinator','tool_call','success','synthetic','search_attractions')
     record(r.trace,'Validation','validate_plans','success','synthetic')
     assert any('自主景點查詢' in x for x in acceptance.evaluate(r,q,'ok','mock'))
+
+
+def test_retry_autonomous_search_after_text_only_research(harness):
+    h=harness; h.behavior['research_search']=[False, True]
+    h.run()
+    research=[c for c in h.calls if c[0]=='research']
+    assert len(research)==2
+    assert '重新研究目前需求' in research[1][1]
+    assert 'research task' not in research[1][1]
+    events=[x for x in h.e.trace if x.tool=='search_attractions' and x.status=='success']
+    assert [x.agent for x in events]==['Data Researcher']
+    assert [x.status for x in h.e.trace if x.action=='autonomous_search_retry']==['started','success']
+    h.run(prompt='repair')
+    assert len([c for c in h.calls if c[0]=='research'])==2
+
+
+def test_retry_bounded_and_fallback_still_not_autonomous(harness):
+    h=harness; h.behavior['research_search']=False
+    h.run()
+    assert len([c for c in h.calls if c[0]=='research'])==2
+    assert [x.status for x in h.e.trace if x.action=='autonomous_search_retry']==['started','partial']
+    assert [x.agent for x in h.e.trace if x.tool=='search_attractions' and x.status=='success']==['Research Coordinator']
+
+
+def test_no_retry_when_research_search_already_succeeded(harness):
+    h=harness; h.run()
+    assert len([c for c in h.calls if c[0]=='research'])==1
+    assert not any(x.action=='autonomous_search_retry' for x in h.e.trace)
