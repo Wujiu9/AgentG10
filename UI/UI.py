@@ -692,6 +692,89 @@ def render_revision_arrow_comparison(
                     curr_route = " → ".join(curr_names) if curr_names else "無"
                     st.markdown(f"**📍 路線變化：**\n- 調整前：{prev_route}\n- **➔ 調整後：{curr_route}**")
 
+def _parse_iso_timestamp(ts_str: Optional[str]) -> Optional[datetime]:
+    """安全解析 ISO 8601 時間戳字串。"""
+    if not ts_str or not isinstance(ts_str, str):
+        return None
+    try:
+        return datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
+    """
+    將 PlanningResponse.trace (list[TraceEvent]) 轉化為易讀的執行摘要與時間軸。
+    TraceEvent 欄位：timestamp, agent, action, tool, status, message
+    """
+    st.subheader("🤖 Agent 執行摘要 (Execution Trace)")
+
+    if not trace_events:
+        st.caption("ℹ️ 本次規劃未產生執行軌跡紀錄 (`trace` 為空，可能為靜態樣本或快取資料)。")
+        return
+
+    # 1. 計算總覽統計指標
+    total_steps = len(trace_events)
+    ok_count = sum(1 for e in trace_events if str(e.get("status", "")).lower() == "ok")
+    err_count = sum(1 for e in trace_events if str(e.get("status", "")).lower() in ("error", "fail", "failed"))
+    warn_count = total_steps - ok_count - err_count
+
+    involved_agents = list(dict.fromkeys([e.get("agent") for e in trace_events if e.get("agent")]))
+    used_tools = list(dict.fromkeys([e.get("tool") for e in trace_events if e.get("tool")]))
+
+    # 計算總執行時間（首尾 timestamp 差值）
+    parsed_times = [_parse_iso_timestamp(e.get("timestamp")) for e in trace_events]
+    valid_times = [t for t in parsed_times if t is not None]
+    duration_str = "未知"
+    if len(valid_times) >= 2:
+        elapsed_sec = (max(valid_times) - min(valid_times)).total_seconds()
+        duration_str = f"{elapsed_sec:.2f} 秒"
+    elif len(valid_times) == 1:
+        duration_str = "< 0.1 秒"
+
+    # 頂部 4 欄摘要指標
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("總執行步驟", f"{total_steps} 步", delta=f"成功 {ok_count} / 異常 {err_count + warn_count}")
+    m2.metric("參與 Agent 數", f"{len(involved_agents)} 個")
+    m3.metric("呼叫工具數", f"{len(used_tools)} 次")
+    m4.metric("總執行耗時", duration_str)
+
+    if involved_agents or used_tools:
+        st.caption(
+            f"**參與節點**：`{' → '.join(involved_agents) if involved_agents else '無'}` ｜ "
+            f"**使用工具**：`{', '.join(used_tools) if used_tools else '無'}`"
+        )
+
+    # 2. 逐步執行時間軸卡片
+    with st.container(border=True):
+        for idx, ev in enumerate(trace_events, start=1):
+            ev_status = str(ev.get("status", "unknown")).lower()
+            if ev_status == "ok":
+                status_icon = "✅"
+                status_label = "成功"
+            elif ev_status in ("error", "fail", "failed"):
+                status_icon = "❌"
+                status_label = "失敗"
+            else:
+                status_icon = "⚠️"
+                status_label = ev_status
+
+            ts_dt = _parse_iso_timestamp(ev.get("timestamp"))
+            time_display = ts_dt.strftime("%H:%M:%S") if ts_dt else str(ev.get("timestamp", ""))[:19]
+
+            agent_name = ev.get("agent") or "System"
+            action_name = ev.get("action") or "執行步驟"
+            tool_name = ev.get("tool")
+            message = ev.get("message") or ""
+
+            tool_badge = f" ｜ 🔧 工具：`{tool_name}`" if tool_name else ""
+            st.markdown(
+                f"**`Step {idx}`** `{time_display}` {status_icon} **[{agent_name}]** `{action_name}`{tool_badge}"
+            )
+            if message:
+                st.caption(f" ↳ {message}（狀態：{status_label}）")
+            if idx < total_steps:
+                st.markdown("<hr style='margin: 6px 0; border-top: 1px dashed #E2E8F0;'>", unsafe_allow_html=True)
 
 def render_response_section(
     trip_group: Optional[Dict[str, Any]],
@@ -762,8 +845,13 @@ def render_response_section(
         )
         render_option_details(options[selected_opt_idx])
 
+# 3. 易讀版 Agent Trace 執行摘要（直接顯示於主畫面，無需展開 JSON）
+    trace_events = resp.get("trace") or []
+    render_agent_trace_summary(trace_events)
+
+    # 4. 驗證結果與原始 JSON 檢視器
     val_res = resp.get("validation") or {}
-    with st.expander(f"🔍 驗證結果 (passed={val_res.get('passed')}) / 執行軌跡 (trace) / 原始 JSON"):
+    with st.expander(f"🔍 驗證結果細節 (passed={val_res.get('passed')}) / 原始 PlanningResponse JSON"):
         if val_res.get("issues"):
             st.markdown("**Validation Issues:**")
             for iss in val_res["issues"]:
