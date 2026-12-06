@@ -1,7 +1,7 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Dict, Any, List, Optional, Tuple
+import plotly.graph_objects as go
 import streamlit as st
-import pydeck as pdk
 
 
 def inject_custom_css() -> None:
@@ -76,17 +76,15 @@ def render_sidebar(
 
         st.caption("💡 將滑鼠移至下方旅程項目上，即可展開該行程的**近三次微調紀錄**並點擊跳轉：")
 
-        # 反向遍歷主旅程（最新建立的旅程在最上方）
         for t_idx in range(len(history) - 1, -1, -1):
             trip_group = history[t_idx]
             is_trip_selected = (t_idx == current_trip_idx)
-            versions: List[Dict[str, Any]] = trip_group["versions"]  # index 0 為原始規劃，1..3 為微調版本
+            versions: List[Dict[str, Any]] = trip_group["versions"]
             latest_ver = versions[-1]
             latest_status = latest_ver["response_dict"].get("status", "error")
             status_badge = "✅" if latest_status == "ok" else ("⚠️" if latest_status == "partial" else "❌")
 
             with st.container(border=True):
-                # 主旅程標題按鈕（點擊直接跳轉至該旅程最新狀態）
                 main_prefix = "👉 " if is_trip_selected else ""
                 rev_count = len(versions) - 1
                 rev_tag = f"（含 {rev_count} 次微調）" if rev_count > 0 else "（原始規劃）"
@@ -101,19 +99,20 @@ def render_sidebar(
                     new_trip_idx = t_idx
                     new_rev_idx = len(versions) - 1
 
-                # 感應式展開區域：顯示原始版本 + 最多近三次微調紀錄
+                # 感應式展開區域：顯示原始版本 + 最多近三次微調紀錄（不顯示版本號）
                 st.markdown('<div class="rev-sublist">', unsafe_allow_html=True)
-                st.caption("↳ 滑鼠感應展開・版本跳轉清單：")
+                st.caption("↳ 滑鼠感應展開・紀錄切換：")
                 for v_idx, ver in enumerate(versions):
                     is_ver_active = is_trip_selected and (v_idx == current_rev_idx)
-                    v_req_id = ver["response_dict"].get("request_id", f"v{v_idx}")
+                    v_req_id = ver["response_dict"].get("request_id", "")
                     v_status = ver["response_dict"].get("status", "error")
                     v_icon = "✅" if v_status == "ok" else ("⚠️" if v_status == "partial" else "❌")
 
                     if v_idx == 0:
                         v_title = f"🌱 初始規劃 [{v_req_id}]"
                     else:
-                        v_title = f"🔄 微調 #{ver.get('rev_seq', v_idx)} [{v_req_id}] ({ver.get('short_note', '')})"
+                        note_txt = ver.get("short_note", "")
+                        v_title = f"🔄 微調 [{v_req_id}] ({note_txt})" if note_txt else f"🔄 微調 [{v_req_id}]"
 
                     if st.button(
                         f"{'▶ ' if is_ver_active else ' '}{v_icon} {v_title}",
@@ -157,10 +156,10 @@ def render_request_form(
                 "6. 主要交通方式",
                 ["public_transit_walking", "mrt", "bus", "walking"],
                 format_func=lambda x: {
-                    "public_transit_walking": "大眾運輸 + 步行 (public_transit_walking)",
-                    "mrt": "捷運為主 (mrt)",
-                    "bus": "公車為主 (bus)",
-                    "walking": "純步行 (walking)",
+                    "public_transit_walking": "大眾運輸 + 步行 ",
+                    "mrt": "捷運為主 ",
+                    "bus": "公車為主 ",
+                    "walking": "純步行",
                 }[x],
             )
         with col7:
@@ -179,7 +178,7 @@ def render_request_form(
             )
             custom_pref = st.text_input("額外自由輸入偏好 (選填，將併入 preferences)", placeholder="例如：咖啡廳、看夜景...")
         with col9:
-            enable_rain_sim = st.checkbox("啟用情境模擬：指定日期下雨 (weather_override)")
+            enable_rain_sim = st.checkbox("啟用情境模擬：指定日期下雨")
             weather_override: Optional[Dict[str, Any]] = None
             if enable_rain_sim:
                 sim_date = st.date_input(
@@ -213,13 +212,13 @@ def render_request_form(
         btn_col1, btn_col2, msg_col = st.columns([1.3, 1.7, 2.6])
         with btn_col1:
             submit_new = st.button(
-                "🚀 開啟新旅程規劃 (plan_trip)",
+                "🚀 開啟新旅程規劃 ",
                 type="primary",
                 use_container_width=True,
             )
         with btn_col2:
             submit_revise = st.button(
-                "🔄 微調當前旅程 (revise_trip)",
+                "🔄 微調當前旅程  ",
                 disabled=not can_revise,
                 use_container_width=True,
                 help="僅當目前檢視的規劃狀態為成功 (ok) 時，才可作為微調基準。",
@@ -282,19 +281,22 @@ def build_flowchart_dot(option: Dict[str, Any]) -> str:
 
 
 def render_geographic_map(option: Dict[str, Any]) -> None:
-    """使用 Stop.attraction 內的經緯度繪製真實地理地圖與動線（PyDeck）。"""
-    day_colors = [
-        [231, 76, 60, 220],    # Day 1: 紅
-        [41, 128, 185, 220],   # Day 2: 藍
-        [39, 174, 96, 220],    # Day 3: 綠
-    ]
+    """使用 Plotly Scattermap (OpenStreetMap 底圖) 繪製真實地理地圖與每日景點動線。"""
+    day_colors = ["#E74C3C", "#2980B9", "#27AE60"]
 
-    points: List[Dict[str, Any]] = []
+    fig = go.Figure()
+    all_lats: List[float] = []
+    all_lons: List[float] = []
     missing_coords: List[str] = []
 
     for d_idx, day_plan in enumerate(option.get("days", [])):
         day_date = day_plan.get("date", f"Day {d_idx + 1}")
         color = day_colors[d_idx % len(day_colors)]
+
+        day_lats: List[float] = []
+        day_lons: List[float] = []
+        day_texts: List[str] = []
+        day_hovers: List[str] = []
 
         for s_idx, stop in enumerate(day_plan.get("stops", [])):
             attr = stop.get("attraction") or {}
@@ -304,95 +306,68 @@ def render_geographic_map(option: Dict[str, Any]) -> None:
             t_range = f"{str(stop.get('start_time', ''))[:5]}–{str(stop.get('end_time', ''))[:5]}"
 
             if lat is not None and lon is not None:
-                points.append({
-                    "day_label": f"Day {d_idx + 1} ({day_date})",
-                    "order": f"D{d_idx + 1}-{s_idx + 1}",
-                    "name": name,
-                    "district": attr.get("district", ""),
-                    "address": attr.get("address", "無地址資料"),
-                    "time": t_range,
-                    "lat": float(lat),
-                    "lon": float(lon),
-                    "color": color,
-                })
+                f_lat, f_lon = float(lat), float(lon)
+                order_tag = f"D{d_idx + 1}-{s_idx + 1}"
+                day_lats.append(f_lat)
+                day_lons.append(f_lon)
+                day_texts.append(order_tag)
+                day_hovers.append(
+                    f"<b>[{order_tag}] {name}</b><br>"
+                    f"📅 Day {d_idx + 1} ({day_date}) {t_range}<br>"
+                    f"📍 {attr.get('district', '')}・{attr.get('address', '無地址資料')}"
+                )
+                all_lats.append(f_lat)
+                all_lons.append(f_lon)
             else:
                 missing_coords.append(f"Day {d_idx + 1}：{name}")
 
-    if missing_coords:
-        st.caption(f"⚠️ 以下景點缺少經緯度座標 (`latitude`/`longitude` 為 null)，未標記於地圖上：{'、'.join(missing_coords)}")
+        if day_lats:
+            fig.add_trace(
+                go.Scattermap(
+                    lat=day_lats,
+                    lon=day_lons,
+                    mode="markers+lines+text",
+                    name=f"Day {d_idx + 1} ({day_date})",
+                    marker=dict(size=14, color=color),
+                    line=dict(width=3, color=color),
+                    text=day_texts,
+                    textposition="top center",
+                    hovertext=day_hovers,
+                    hoverinfo="text",
+                )
+            )
 
-    if not points:
+    if missing_coords:
+        st.caption(f"⚠️ 以下景點缺少經緯度座標，未標記於地圖上：{'、'.join(missing_coords)}")
+
+    if not all_lats:
         st.info("📍 目前方案中的景點皆無經緯度資料，無法繪製地理地圖。")
         return
 
-    avg_lat = sum(p["lat"] for p in points) / len(points)
-    avg_lon = sum(p["lon"] for p in points) / len(points)
+    center_lat = sum(all_lats) / len(all_lats)
+    center_lon = sum(all_lons) / len(all_lons)
 
-    paths_data = []
-    for d_idx, day_plan in enumerate(option.get("days", [])):
-        day_label = f"Day {d_idx + 1} ({day_plan.get('date', f'Day {d_idx + 1}')})"
-        day_pts = [p for p in points if p["day_label"] == day_label]
-        if len(day_pts) >= 2:
-            paths_data.append({
-                "day_label": day_label,
-                "path": [[p["lon"], p["lat"]] for p in day_pts],
-                "color": day_colors[d_idx % len(day_colors)],
-            })
-
-    layers = [
-        pdk.Layer(
-            "ScatterplotLayer",
-            data=points,
-            get_position="[lon, lat]",
-            get_fill_color="color",
-            get_radius=160,
-            radius_min_pixels=7,
-            radius_max_pixels=18,
-            pickable=True,
+    fig.update_layout(
+        map=dict(
+            style="open-street-map",
+            center=dict(lat=center_lat, lon=center_lon),
+            zoom=11.8,
         ),
-        pdk.Layer(
-            "TextLayer",
-            data=points,
-            get_position="[lon, lat]",
-            get_text="order",
-            get_size=13,
-            get_color=[255, 255, 255, 255],
-            get_alignment_baseline="'center'",
-        ),
-    ]
-
-    if paths_data:
-        layers.insert(
-            0,
-            pdk.Layer(
-                "PathLayer",
-                data=paths_data,
-                get_path="path",
-                get_color="color",
-                width_scale=15,
-                width_min_pixels=3,
-                pickable=False,
-            ),
-        )
-
-    deck = pdk.Deck(
-        layers=layers,
-        initial_view_state=pdk.ViewState(latitude=avg_lat, longitude=avg_lon, zoom=12.2, pitch=0),
-        tooltip={
-            "html": "<b>[{order}] {name}</b><br/>📅 {day_label} ({time})<br/>📍 {district}・{address}",
-            "style": {"backgroundColor": "#1E293B", "color": "white", "fontSize": "12px"},
-        },
+        margin=dict(l=0, r=0, t=10, b=0),
+        height=420,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
     )
-    st.pydeck_chart(deck, use_container_width=True)
+
+    st.plotly_chart(fig, use_container_width=True)
     st.caption("圖例：🔴 Day 1 ｜ 🔵 Day 2 ｜ 🟢 Day 3（滑鼠移至標記點可檢視時間與地址）")
 
 
 def _format_evidence_badge(evidence: Optional[str]) -> str:
     """將 PriceItem.evidence 轉為易讀的中文標籤。"""
     mapping = {
-        "verified": "✅ 已查證 (verified)",
-        "estimated": "📊 估算值 (estimated)",
-        "unknown": "❓ 未知價格 (unknown)",
+        "verified": "✅ 已查證 ",
+        "estimated": "📊 估算值 ",
+        "unknown": "❓ 未知價格 ",
     }
     return mapping.get(evidence or "", f"ℹ️ {evidence or '未標示'}")
 
@@ -497,11 +472,11 @@ def render_option_details(selected_opt: Dict[str, Any]) -> None:
             st.markdown("#### 💰 分類費用總覽 (TWD)")
             cb = selected_opt.get("cost_breakdown", {})
             cat_names = {
-                "admission": "門票 (admission)",
-                "transport": "交通 (transport)",
-                "food": "餐飲 (food)",
-                "lodging": "住宿 (lodging)",
-                "other": "其他 (other)",
+                "admission": "門票 ",
+                "transport": "交通 ",
+                "food": "餐飲 ",
+                "lodging": "住宿 ",
+                "other": "其他 ",
             }
             for cat_key, cat_label in cat_names.items():
                 val = cb.get(cat_key)
@@ -608,7 +583,6 @@ def render_revision_arrow_comparison(
         if revision.get("summary"):
             st.info(revision["summary"])
 
-        # 1. 輸入條件變更對照（前一次 ➔ 這一次）
         cond_diffs = []
         if prev_req.get("budget_twd") != curr_req.get("budget_twd"):
             cond_diffs.append(f"預算：NT${prev_req.get('budget_twd'):,} ➔ NT${curr_req.get('budget_twd'):,}")
@@ -626,11 +600,9 @@ def render_revision_arrow_comparison(
         if cond_diffs:
             st.markdown("**⚙️ 條件調整：** " + " ｜ ".join(cond_diffs))
 
-        # 2. 各方案（經濟型 / 均衡型）箭頭連接前後結果
         attr_lookup = _build_attraction_lookup(curr_resp, prev_resp)
         changes = revision.get("changes") or {}
 
-        # 整理每個 option 的前後資料
         opt_ids = [o.get("option_id") for o in curr_resp.get("options", [])] or ["economy", "balanced"]
         opt_label_map = {"economy": "經濟型 (economy)", "balanced": "均衡型 (balanced)"}
 
@@ -639,7 +611,6 @@ def render_revision_arrow_comparison(
             with col:
                 st.markdown(f"#### {opt_label_map.get(opt_id, opt_id)}")
 
-                # 取得該方案的變化字典（相容 dict 或 list 格式）
                 chg: Dict[str, Any] = {}
                 if isinstance(changes, dict) and isinstance(changes.get(opt_id), dict):
                     chg = changes[opt_id]
@@ -676,7 +647,6 @@ def render_revision_arrow_comparison(
                     unsafe_allow_html=True,
                 )
 
-                # 景點變更：優先讀取 revision.changes 的增減 ID，若無則直接比對前後景點清單
                 added_ids = chg.get("added_attraction_ids") or chg.get("added_attractions") or []
                 removed_ids = chg.get("removed_attraction_ids") or chg.get("removed_attractions") or []
 
@@ -692,6 +662,7 @@ def render_revision_arrow_comparison(
                     curr_route = " → ".join(curr_names) if curr_names else "無"
                     st.markdown(f"**📍 路線變化：**\n- 調整前：{prev_route}\n- **➔ 調整後：{curr_route}**")
 
+
 def _parse_iso_timestamp(ts_str: Optional[str]) -> Optional[datetime]:
     """安全解析 ISO 8601 時間戳字串。"""
     if not ts_str or not isinstance(ts_str, str):
@@ -705,15 +676,13 @@ def _parse_iso_timestamp(ts_str: Optional[str]) -> Optional[datetime]:
 def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
     """
     將 PlanningResponse.trace (list[TraceEvent]) 轉化為易讀的執行摘要與時間軸。
-    TraceEvent 欄位：timestamp, agent, action, tool, status, message
     """
     st.subheader("🤖 Agent 執行摘要 (Execution Trace)")
 
     if not trace_events:
-        st.caption("ℹ️ 本次規劃未產生執行軌跡紀錄 (`trace` 為空，可能為靜態樣本或快取資料)。")
+        st.caption("ℹ️ 本次規劃未產生執行軌跡紀錄 (`trace` 為空)。")
         return
 
-    # 1. 計算總覽統計指標
     total_steps = len(trace_events)
     ok_count = sum(1 for e in trace_events if str(e.get("status", "")).lower() == "ok")
     err_count = sum(1 for e in trace_events if str(e.get("status", "")).lower() in ("error", "fail", "failed"))
@@ -722,7 +691,6 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
     involved_agents = list(dict.fromkeys([e.get("agent") for e in trace_events if e.get("agent")]))
     used_tools = list(dict.fromkeys([e.get("tool") for e in trace_events if e.get("tool")]))
 
-    # 計算總執行時間（首尾 timestamp 差值）
     parsed_times = [_parse_iso_timestamp(e.get("timestamp")) for e in trace_events]
     valid_times = [t for t in parsed_times if t is not None]
     duration_str = "未知"
@@ -732,7 +700,6 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
     elif len(valid_times) == 1:
         duration_str = "< 0.1 秒"
 
-    # 頂部 4 欄摘要指標
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("總執行步驟", f"{total_steps} 步", delta=f"成功 {ok_count} / 異常 {err_count + warn_count}")
     m2.metric("參與 Agent 數", f"{len(involved_agents)} 個")
@@ -745,7 +712,6 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
             f"**使用工具**：`{', '.join(used_tools) if used_tools else '無'}`"
         )
 
-    # 2. 逐步執行時間軸卡片
     with st.container(border=True):
         for idx, ev in enumerate(trace_events, start=1):
             ev_status = str(ev.get("status", "unknown")).lower()
@@ -776,28 +742,23 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
             if idx < total_steps:
                 st.markdown("<hr style='margin: 6px 0; border-top: 1px dashed #E2E8F0;'>", unsafe_allow_html=True)
 
+
 def render_response_section(
     trip_group: Optional[Dict[str, Any]],
     current_rev_idx: Optional[int],
-    live_request_draft: Dict[str, Any],
 ) -> None:
     """
-    渲染 Debug 請求資訊、微調前後箭頭對照、方案切換與驗證檢視器。
+    渲染規劃結果、微調前後箭頭對照、方案切換、Agent 執行摘要與驗證檢視器。
     """
     st.divider()
 
     if trip_group is None or current_rev_idx is None:
-        st.code(f"DEBUG | Live Form TripRequest Draft: {live_request_draft}", language="json")
         st.markdown("👈 請在上方設定旅遊條件並點擊「**開啟新旅程規劃 (plan_trip)**」開始。")
         return
 
     versions = trip_group["versions"]
     current_ver = versions[current_rev_idx]
-    req_d = current_ver["request_dict"]
     resp = current_ver["response_dict"]
-
-    # Debug 資訊列：顯示當前版本 TripRequest
-    st.code(f"DEBUG | TripRequest ({trip_group['base_label']} - v{current_rev_idx}): {req_d}", language="json")
 
     if resp.get("data_mode") == "mock":
         st.info("🧪 目前顯示為測試模擬資料 (`data_mode: mock`)，景點與價格僅供介面測試。")
@@ -808,7 +769,6 @@ def render_response_section(
     elif status == "partial":
         st.warning(f"⚠️ 部分規劃完成 [{resp.get('error_code', 'PARTIAL')}]：{resp.get('message', '')}")
 
-    # 若目前檢視的是微調版本 (current_rev_idx > 0)，或該旅程有微調且目前在最後一次微調上，顯示與前一次的箭頭差異
     if current_rev_idx > 0:
         previous_ver = versions[current_rev_idx - 1]
         is_latest = (current_rev_idx == len(versions) - 1)
@@ -845,11 +805,11 @@ def render_response_section(
         )
         render_option_details(options[selected_opt_idx])
 
-# 3. 易讀版 Agent Trace 執行摘要（直接顯示於主畫面，無需展開 JSON）
+    # 易讀版 Agent Trace 執行摘要
     trace_events = resp.get("trace") or []
     render_agent_trace_summary(trace_events)
 
-    # 4. 驗證結果與原始 JSON 檢視器
+    # 驗證結果細節與原始 JSON 檢視器
     val_res = resp.get("validation") or {}
     with st.expander(f"🔍 驗證結果細節 (passed={val_res.get('passed')}) / 原始 PlanningResponse JSON"):
         if val_res.get("issues"):

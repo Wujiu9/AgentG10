@@ -1,7 +1,7 @@
 import sys
 import uuid
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 import streamlit as st
 
 # 確保專案根目錄在 sys.path 中，以便正確匯入 core 與 UI
@@ -54,10 +54,8 @@ def execute_new_trip_workflow(raw_request_dict: Dict[str, Any]) -> None:
     new_group = {
         "group_id": uuid.uuid4().hex[:6],
         "base_label": base_label,
-        "rev_counter": 0,
         "versions": [
             {
-                "rev_seq": 0,
                 "short_note": "初始規劃",
                 "request_dict": trip_req_obj.model_dump(mode="json"),
                 "response_obj": resp_obj,
@@ -91,10 +89,8 @@ def execute_revise_trip_workflow(
         resp_obj: PlanningResponse = revise_trip(prev_resp_obj, trip_req_obj)
 
     resp_dict = resp_obj.model_dump(mode="json")
-    trip_group["rev_counter"] += 1
 
     new_ver = {
-        "rev_seq": trip_group["rev_counter"],
         "short_note": _build_short_note(raw_request_dict),
         "request_dict": trip_req_obj.model_dump(mode="json"),
         "response_obj": resp_obj,
@@ -160,7 +156,6 @@ def main() -> None:
     render_response_section(
         trip_group=current_group,
         current_rev_idx=st.session_state.current_rev_idx,
-        live_request_draft=raw_request_dict,
     )
 
 
