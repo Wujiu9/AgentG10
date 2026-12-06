@@ -132,7 +132,7 @@ def _run(request, previous=None):
                     record(trace,'Budget Coordinator','trim_optional_stops','success','已重新計算費用；仍須完整驗證')
                 last=v
                 repair=budget_feedback(plans,request)
-                feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n已查詢景點：'+json.dumps([{'id':a.id,'tags':a.tags,'indoor':a.indoor} for a in evidence.attractions.values()],ensure_ascii=False)
+                feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n請同時修正全部錯誤，不只最後一個。優先保留仍合法且符合預算的停留；依最新方案及日期可選清單確認每日至少一個、同方案跨日不重複，最後核對整團門票加總及完整營業時段。'
                 if request.weather_override:
                     invalid=[]
                     for opt in draft.options:
@@ -143,7 +143,7 @@ def _run(request, previous=None):
                                 a=evidence.attractions[stop.attraction_id]
                                 if a.indoor is not True:
                                     invalid.append({'option_id':opt.option_id,'day_index':day.day_index,'id':a.id})
-                    feedback+='\\n模擬雨天不合格停留（必須移除或換為當日 allowed_ids_by_day 內的景點）：'+json.dumps(invalid,ensure_ascii=False)
+                    feedback+='\\n模擬雨天不合格停留（必須移除或換為當日 allowed_ids_by_option_day 對應方案的景點）：'+json.dumps(invalid,ensure_ascii=False)
                 if repair:
                     feedback+='\nPython 實算超預算或未知費用的方案（不是估計）：'+json.dumps(repair,ensure_ascii=False,separators=(',',':'))+'\n只修正不合格方案的超支或未知票價：依 group_admission_twd 選免費或較低價替代，至少減少 minimum_reduction_twd，必要時刪除多餘景點；保留其他可行內容並重新輸出完整雙方案。'
             except (ValueError, KeyError):
