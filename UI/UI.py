@@ -232,6 +232,16 @@ def render_request_form(
     return raw_request_dict, submit_new, submit_revise
 
 
+def _weather_label(weather: Dict[str, Any]) -> str:
+    status = weather.get("status", "unavailable")
+    probability = weather.get("precipitation_probability")
+    if status == "scenario":
+        return "模擬雨天" if weather.get("condition") == "rain" else "情境模擬"
+    if status == "forecast":
+        return f"天氣預報（降雨機率 {probability}%）" if probability is not None else "天氣預報"
+    return "天氣資料未取得"
+
+
 def build_flowchart_dot(option: Dict[str, Any]) -> str:
     """將 PlanOption 轉換為 Graphviz DOT 流程圖語法。"""
     label = option.get("label", option.get("option_id", ""))
@@ -245,9 +255,7 @@ def build_flowchart_dot(option: Dict[str, Any]) -> str:
     for day_plan in option.get("days", []):
         day_date = day_plan.get("date", "")
         weather = day_plan.get("weather") or {}
-        w_status = weather.get("status", "unavailable")
-        w_prob = weather.get("precipitation_probability")
-        w_str = f"降雨機率 {w_prob}%" if (w_status == "forecast" and w_prob is not None) else w_status
+        w_str = _weather_label(weather)
 
         day_node_id = f"Day_{day_date.replace('-', '_')}"
         stops = day_plan.get("stops", [])
@@ -396,7 +404,17 @@ def _extract_price_details(item: Dict[str, Any], meta_fallback: Dict[str, Any]) 
     """相容 CostLine.price 為 int/float、None 或嵌套 PriceItem dict 的情況。"""
     raw_price = item.get("price")
     price_obj: Dict[str, Any] = raw_price if isinstance(raw_price, dict) else {}
-    numeric_price = price_obj.get("price") if isinstance(raw_price, dict) else raw_price
+    # 正式 CostLine.price 是 PriceItem；不可將其他景點的證據補進未知價格。
+    if isinstance(raw_price, dict):
+        return {
+            "numeric_price": price_obj.get("amount_twd"),
+            "evidence": price_obj.get("evidence"),
+            "source": price_obj.get("source_url"),
+            "fetched_at": price_obj.get("checked_at"),
+            "note": price_obj.get("note"),
+            "unit": price_obj.get("unit"),
+        }
+    numeric_price = raw_price
 
     return {
         "numeric_price": numeric_price,
@@ -415,6 +433,7 @@ def _extract_price_details(item: Dict[str, Any], meta_fallback: Dict[str, Any]) 
         ),
         "fetched_at": item.get("fetched_at") or price_obj.get("fetched_at") or meta_fallback.get("fetched_at"),
         "note": item.get("note") or price_obj.get("note") or meta_fallback.get("note"),
+        "unit": item.get("unit") or meta_fallback.get("unit"),
     }
 
 
@@ -444,9 +463,7 @@ def render_option_details(selected_opt: Dict[str, Any]) -> None:
         with st.container(border=True):
             for day_plan in selected_opt.get("days", []):
                 w_info = day_plan.get("weather") or {}
-                w_badge = f"天氣：{w_info.get('status', 'unavailable')}"
-                if w_info.get("status") == "forecast" and w_info.get("precipitation_probability") is not None:
-                    w_badge += f"（降雨機率 {w_info['precipitation_probability']}%）"
+                w_badge = f"天氣：{_weather_label(w_info)}"
 
                 st.markdown(f"#### 📅 {day_plan.get('date')} ｜ {w_badge}")
                 for stop in day_plan.get("stops", []):
@@ -459,7 +476,7 @@ def render_option_details(selected_opt: Dict[str, Any]) -> None:
                     adm_tag = ""
                     if isinstance(adm, dict):
                         ev_badge = _format_evidence_badge(adm.get("evidence"))
-                        adm_p = adm.get("price")
+                        adm_p = adm.get("amount_twd")
                         price_txt = f"NT${adm_p:,}" if isinstance(adm_p, (int, float)) else "未知"
                         adm_tag = f"｜門票：{price_txt}（{ev_badge}）"
 
@@ -508,7 +525,9 @@ def render_option_details(selected_opt: Dict[str, Any]) -> None:
                     badge = _format_evidence_badge(details["evidence"])
 
                     if isinstance(unit_price, (int, float)):
-                        price_detail = f"單價 NT${unit_price:,} × {qty}"
+                        unit = {"person": "人", "group": "團", "night": "晚", "item": "項"}.get(details.get("unit"), "")
+                        unit_suffix = f"/{unit}" if unit else ""
+                        price_detail = f"單價 NT${unit_price:,}{unit_suffix} × {qty}"
                     else:
                         price_detail = f"單價未知 × {qty}"
 
@@ -597,6 +616,13 @@ def render_revision_arrow_comparison(
         if prev_req.get("preferences") != curr_req.get("preferences"):
             cond_diffs.append(f"偏好：{', '.join(prev_req.get('preferences', []))} ➔ {', '.join(curr_req.get('preferences', []))}")
 
+        if prev_req.get("start_date") != curr_req.get("start_date"):
+            cond_diffs.append(f"出發日期：{prev_req.get('start_date')} ➔ {curr_req.get('start_date')}")
+        if prev_req.get("weather_override") != curr_req.get("weather_override"):
+            def describe_override(req):
+                override = req.get("weather_override") or {}
+                return f"{override.get('date')} {_weather_label({'status': override.get('mode'), 'condition': override.get('condition')})}" if override else "無情境模擬"
+            cond_diffs.append(f"天氣情境：{describe_override(prev_req)} ➔ {describe_override(curr_req)}")
         if cond_diffs:
             st.markdown("**⚙️ 條件調整：** " + " ｜ ".join(cond_diffs))
 
@@ -625,7 +651,7 @@ def render_revision_arrow_comparison(
 
                 old_tot = chg.get("old_total_cost_twd") if chg.get("old_total_cost_twd") is not None else prev_opt.get("total_cost_twd")
                 new_tot = chg.get("new_total_cost_twd") if chg.get("new_total_cost_twd") is not None else curr_opt.get("total_cost_twd")
-                diff_tot = chg.get("cost_difference_twd")
+                diff_tot = chg.get("cost_delta_twd")
                 if diff_tot is None and isinstance(old_tot, (int, float)) and isinstance(new_tot, (int, float)):
                     diff_tot = new_tot - old_tot
 
@@ -673,6 +699,20 @@ def _parse_iso_timestamp(ts_str: Optional[str]) -> Optional[datetime]:
         return None
 
 
+def _trace_counts(trace_events: List[Dict[str, Any]]) -> Dict[str, int]:
+    counts = {"success": 0, "error": 0, "partial": 0, "started": 0, "unknown": 0, "tool_calls": 0, "delegations": 0}
+    for event in trace_events:
+        status = event.get("status")
+        counts[status if status in ("success", "error", "partial", "started") else "unknown"] += 1
+        # 每次實際嘗試只有一筆 started，不能把 success/error 再算一次。
+        if status == "started" and event.get("tool"):
+            if event.get("action") == "tool_call":
+                counts["tool_calls"] += 1
+            elif event.get("action") == "delegate":
+                counts["delegations"] += 1
+    return counts
+
+
 def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
     """
     將 PlanningResponse.trace (list[TraceEvent]) 轉化為易讀的執行摘要與時間軸。
@@ -684,9 +724,7 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
         return
 
     total_steps = len(trace_events)
-    ok_count = sum(1 for e in trace_events if str(e.get("status", "")).lower() == "ok")
-    err_count = sum(1 for e in trace_events if str(e.get("status", "")).lower() in ("error", "fail", "failed"))
-    warn_count = total_steps - ok_count - err_count
+    counts = _trace_counts(trace_events)
 
     involved_agents = list(dict.fromkeys([e.get("agent") for e in trace_events if e.get("agent")]))
     used_tools = list(dict.fromkeys([e.get("tool") for e in trace_events if e.get("tool")]))
@@ -701,10 +739,11 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
         duration_str = "< 0.1 秒"
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("總執行步驟", f"{total_steps} 步", delta=f"成功 {ok_count} / 異常 {err_count + warn_count}")
-    m2.metric("參與 Agent 數", f"{len(involved_agents)} 個")
-    m3.metric("呼叫工具數", f"{len(used_tools)} 次")
-    m4.metric("總執行耗時", duration_str)
+    m1.metric("執行事件數", f"{total_steps} 筆")
+    m2.metric("參與節點數", f"{len(involved_agents)} 個")
+    m3.metric("資料工具呼叫", f"{counts['tool_calls']} 次")
+    m4.metric("執行軌跡耗時", duration_str)
+    st.caption(f"成功 {counts['success']}｜失敗 {counts['error']}｜部分完成 {counts['partial']}｜開始 {counts['started']}｜未知 {counts['unknown']}｜代理委派 {counts['delegations']} 次（事件統計，非最終驗證結果）")
 
     if involved_agents or used_tools:
         st.caption(
@@ -715,15 +754,12 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
     with st.container(border=True):
         for idx, ev in enumerate(trace_events, start=1):
             ev_status = str(ev.get("status", "unknown")).lower()
-            if ev_status == "ok":
-                status_icon = "✅"
-                status_label = "成功"
-            elif ev_status in ("error", "fail", "failed"):
-                status_icon = "❌"
-                status_label = "失敗"
-            else:
-                status_icon = "⚠️"
-                status_label = ev_status
+            status_icon, status_label = {
+                "success": ("✅", "成功"),
+                "error": ("❌", "失敗"),
+                "started": ("▶️", "開始"),
+                "partial": ("⚠️", "部分完成"),
+            }.get(ev_status, ("⚪", "未知"))
 
             ts_dt = _parse_iso_timestamp(ev.get("timestamp"))
             time_display = ts_dt.strftime("%H:%M:%S") if ts_dt else str(ev.get("timestamp", ""))[:19]
@@ -735,12 +771,26 @@ def render_agent_trace_summary(trace_events: List[Dict[str, Any]]) -> None:
 
             tool_badge = f" ｜ 🔧 工具：`{tool_name}`" if tool_name else ""
             st.markdown(
-                f"**`Step {idx}`** `{time_display}` {status_icon} **[{agent_name}]** `{action_name}`{tool_badge}"
+                f"**`Step {idx}`** `{time_display}` {status_icon} **[{agent_name}]** `{action_name}`（{status_label}）{tool_badge}"
             )
             if message:
                 st.caption(f" ↳ {message}（狀態：{status_label}）")
             if idx < total_steps:
                 st.markdown("<hr style='margin: 6px 0; border-top: 1px dashed #E2E8F0;'>", unsafe_allow_html=True)
+
+
+def _find_revision_base(versions: List[Dict[str, Any]], current_ver: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    revision = current_ver["response_dict"].get("revision") or {}
+    parent_id = revision.get("previous_request_id")
+    if not parent_id:
+        return None
+    for ver in versions:
+        if ver["response_dict"].get("request_id") == parent_id:
+            return ver
+    snapshot = current_ver.get("revision_base") or {}
+    if snapshot.get("response_dict", {}).get("request_id") == parent_id:
+        return snapshot
+    return None
 
 
 def render_response_section(
@@ -769,14 +819,16 @@ def render_response_section(
     elif status == "partial":
         st.warning(f"⚠️ 部分規劃完成 [{resp.get('error_code', 'PARTIAL')}]：{resp.get('message', '')}")
 
-    if current_rev_idx > 0:
-        previous_ver = versions[current_rev_idx - 1]
-        is_latest = (current_rev_idx == len(versions) - 1)
-        render_revision_arrow_comparison(
-            current_ver=current_ver,
-            previous_ver=previous_ver,
-            is_latest_revision=is_latest,
-        )
+    if resp.get("revision"):
+        previous_ver = _find_revision_base(versions, current_ver)
+        if previous_ver is not None:
+            render_revision_arrow_comparison(
+                current_ver=current_ver,
+                previous_ver=previous_ver,
+                is_latest_revision=(current_rev_idx == len(versions) - 1),
+            )
+        else:
+            st.warning("原始微調基準已不在紀錄中，無法可靠比較前後行程。")
 
     comparison = resp.get("comparison") or {}
     if comparison.get("summary"):

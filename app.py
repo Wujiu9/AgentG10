@@ -1,5 +1,6 @@
 import sys
 import uuid
+from copy import deepcopy
 from pathlib import Path
 from typing import Dict, Any
 import streamlit as st
@@ -83,7 +84,8 @@ def execute_revise_trip_workflow(
     """
     trip_req_obj = TripRequest.model_validate(raw_request_dict)
     trip_group = st.session_state.history[trip_idx]
-    prev_resp_obj: PlanningResponse = trip_group["versions"][base_ver_idx]["response_obj"]
+    base_ver = trip_group["versions"][base_ver_idx]
+    prev_resp_obj: PlanningResponse = base_ver["response_obj"]
 
     with st.spinner("正在微調當前旅程 (revise_trip)..."):
         resp_obj: PlanningResponse = revise_trip(prev_resp_obj, trip_req_obj)
@@ -92,6 +94,11 @@ def execute_revise_trip_workflow(
 
     new_ver = {
         "short_note": _build_short_note(raw_request_dict),
+        # 只存直接基準，不遞迴保存歷史；被淘汰後仍可正確比較。
+        "revision_base": deepcopy({
+            "request_dict": base_ver["request_dict"],
+            "response_dict": base_ver["response_dict"],
+        }),
         "request_dict": trip_req_obj.model_dump(mode="json"),
         "response_obj": resp_obj,
         "response_dict": resp_dict,
