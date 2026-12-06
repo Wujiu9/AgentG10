@@ -19,7 +19,7 @@ def _backend(mode):
     from validation.rules import validate_request, validate_plans
     return SimpleNamespace(search_attractions=search_attractions,get_weather=get_weather,get_price_info=get_price_info),SimpleNamespace(validate_request=validate_request,validate_plans=validate_plans)
 
-def _run(request, previous=None):
+def _run(request, previous=None, previous_request=None):
     from dotenv import load_dotenv
     load_dotenv()
     mode=os.getenv('TRAVEL_DATA_MODE','live')
@@ -28,6 +28,8 @@ def _run(request, previous=None):
         return PlanningResponse(request_id=rid,validation=validation or ValidationResult(passed=False,issues=[ValidationIssue(code=code,severity='error',message=message)],checks=[]),trace=trace,status='error',error_code=code,message=message,data_mode='mock' if mode=='mock' else 'live')
     try:
         request=TripRequest.model_validate(request)
+        if previous_request is not None:
+            previous_request=TripRequest.model_validate(previous_request)
         if previous is not None:
             previous=PlanningResponse.model_validate(previous)
             if previous.status != 'ok':
@@ -52,7 +54,7 @@ def _run(request, previous=None):
         planner=build_planner(model,evidence,request,config,output_mode=settings.output_mode)
         prompt='旅遊需求：'+request.model_dump_json()
         if previous: prompt+='\n舊行程：'+json.dumps([{'option_id':p.option_id,'days':[{'date':str(d.date),'stops':[{'id':s.attraction_id,'start':str(s.start_time),'end':str(s.end_time)} for s in d.stops]} for d in p.days],'total_cost_twd':p.total_cost_twd} for p in previous.options],ensure_ascii=False)
-        feedback=''; last=None
+        feedback=''; last=None; fallback_used=False
         for attempt in range(3):
             record(trace,'Travel Planner','run','started',f'第 {attempt+1} 次規劃')
             # Transport / SDK failures must not be mistaken for invalid itineraries.
@@ -61,7 +63,7 @@ def _run(request, previous=None):
             try:
                 draft=parse_draft(result.final_output)
                 plans=assemble(draft,request,evidence)
-                for repair_pass in range(2):
+                for repair_pass in range(3):
                     comparison=compare(plans,draft.summary)
                     candidate=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=ValidationResult(passed=False,issues=[],checks=[]),trace=trace,status='partial',error_code='PENDING_VALIDATION',message='候選方案待驗證',data_mode=mode)
                     try:
@@ -112,24 +114,44 @@ def _run(request, previous=None):
                             draft,plans=cleaned,repaired_plans
                             record(trace,'Constraint Coordinator','prune_ineligible_stops','success','已重算費用，仍須完整驗證')
                             continue
-                    # Only a budget-driven revision with otherwise valid, known-cost
-                    # candidates qualifies. All other failures retain the model retry.
-                    if (repair_pass or previous is None or not codes or
-                        not codes <= {'OVER_BUDGET','COST_INVALID'} or
-                        not any(p.total_cost_twd is not None and p.total_cost_twd>request.budget_twd for p in previous.options)):
-                        break
-                    trimmed,changes=trim_optional_stops(draft,plans,request,evidence)
-                    if trimmed is None:
-                        break
-                    record(trace,'Budget Coordinator','trim_optional_stops','started',
-                           json.dumps(changes,ensure_ascii=False,separators=(',',':')))
-                    repaired_plans=assemble(trimmed,request,evidence)
-                    affected={c['option_id'] for c in changes}
-                    for p in repaired_plans:
-                        if p.option_id in affected:
-                            p.warnings.append('為符合預算，程式移除部分付費景點；其餘 AI 規劃的景點與時間保留。')
-                    draft,plans=trimmed,repaired_plans
-                    record(trace,'Budget Coordinator','trim_optional_stops','success','已重新計算費用；仍須完整驗證')
+                    # First keep the existing candidate-only budget repair.
+                    if (not repair_pass and previous is not None and codes and
+                        codes <= {'OVER_BUDGET','COST_INVALID'} and
+                        any(p.total_cost_twd is not None and p.total_cost_twd>request.budget_twd for p in previous.options)):
+                        trimmed,changes=trim_optional_stops(draft,plans,request,evidence)
+                        if trimmed is not None:
+                            record(trace,'Budget Coordinator','trim_optional_stops','started',
+                                   json.dumps(changes,ensure_ascii=False,separators=(',',':')))
+                            repaired_plans=assemble(trimmed,request,evidence)
+                            affected={c['option_id'] for c in changes}
+                            for p in repaired_plans:
+                                if p.option_id in affected:
+                                    p.warnings.append('為符合預算，程式移除部分付費景點；其餘 AI 規劃的景點與時間保留。')
+                            draft,plans=trimmed,repaired_plans
+                            record(trace,'Budget Coordinator','trim_optional_stops','success','已重新計算費用；仍須完整驗證')
+                            continue
+                    # After two model attempts, a pure budget decrease may reuse
+                    # a subset of the original AI itinerary. Never bypass full validation.
+                    if (attempt >= 1 and repair_pass < 2 and not fallback_used and
+                        previous_request is not None and codes and codes <= {
+                            'OVER_BUDGET','COST_INVALID','UNKNOWN_PRICE','CLOSED_DAY',
+                            'OUTSIDE_OPENING_HOURS','DUPLICATE_ATTRACTION','TIME_OVERLAP',
+                            'RAIN_OUTDOOR'}):
+                        from core.budget_revision import is_budget_only, recover_previous_budget
+                        if is_budget_only(previous_request,request,previous):
+                            fallback_used=True
+                            record(trace,'Budget Coordinator','recover_previous_budget','started','模型重新規劃未通過；嘗試保留原 AI 行程的合規停留')
+                            recovered,changes=recover_previous_budget(previous,previous_request,request,evidence)
+                            if recovered is not None:
+                                repaired_plans=assemble(recovered,request,evidence)
+                                for p in repaired_plans:
+                                    p.warnings.append('模型重新規劃未通過；程式使用原 AI 行程中符合新預算與目前資料的停留重新計價，不新增景點或改動參觀時間。')
+                                draft,plans=recovered,repaired_plans
+                                record(trace,'Budget Coordinator','recover_previous_budget','success',
+                                       json.dumps(changes,ensure_ascii=False,separators=(',',':'))+'；候選修復完成，仍須完整驗證')
+                                continue
+                            record(trace,'Budget Coordinator','recover_previous_budget','partial','原行程無法以保留停留的方式修復；仍需模型重新規劃')
+                    break
                 last=v
                 repair=budget_feedback(plans,request)
                 feedback='\n請修正上一份候選：'+draft.model_dump_json()+'\n驗證結果：'+v.model_dump_json()+'\n請同時修正全部錯誤，不只最後一個。優先保留仍合法且符合預算的停留；依最新方案及日期可選清單確認每日至少一個、同方案跨日不重複，最後核對整團門票加總及完整營業時段。'
@@ -165,5 +187,5 @@ def _run(request, previous=None):
 def plan_trip(request: TripRequest) -> PlanningResponse:
     return _run(request)
 
-def revise_trip(previous_response: PlanningResponse,new_request: TripRequest) -> PlanningResponse:
-    return _run(new_request,previous_response)
+def revise_trip(previous_response: PlanningResponse,new_request: TripRequest, *, previous_request: TripRequest | None = None) -> PlanningResponse:
+    return _run(new_request,previous_response,previous_request)

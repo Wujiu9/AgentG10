@@ -88,7 +88,10 @@ def execute_revise_trip_workflow(
     prev_resp_obj: PlanningResponse = base_ver["response_obj"]
 
     with st.spinner("正在微調當前旅程 (revise_trip)..."):
-        resp_obj: PlanningResponse = revise_trip(prev_resp_obj, trip_req_obj)
+        resp_obj: PlanningResponse = revise_trip(
+            prev_resp_obj, trip_req_obj,
+            previous_request=TripRequest.model_validate(base_ver["request_dict"]),
+        )
 
     resp_dict = resp_obj.model_dump(mode="json")
 
