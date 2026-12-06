@@ -138,7 +138,14 @@ def _parse_coordinate(value: Any, min_val: float, max_val: float) -> float | Non
     return None
 
 
+def _mixed_indoor(name: str) -> bool:
+    # Mixed temple grounds are not a confirmed rain-proof indoor venue.
+    return "保安宮" in name
+
+
 def _infer_indoor(name: str, tags: list[str], intro: str = "") -> bool | None:
+    if _mixed_indoor(name):
+        return None
     # 若為明確室內場館（如地下街、博物館、大巨蛋、劇院），直接判定為室內
     if any(k in name for k in STRONG_INDOOR_NAME_KEYWORDS):
         return True
@@ -176,6 +183,8 @@ def _clean_tags(raw_categories: Any, name: str, indoor: bool | None) -> list[str
         tags.append("室內")
     elif indoor is False and "戶外" not in tags:
         tags.append("戶外")
+    if _mixed_indoor(name):
+        tags = [t for t in tags if t != "室內"]
     if not tags:
         tags.append("一般遊覽")
     return tags
@@ -289,7 +298,9 @@ def load_attractions_cache(cache_path: Path = DEFAULT_CACHE_PATH) -> list[Attrac
     raw = json.loads(cache_path.read_text(encoding="utf-8"))
     if not isinstance(raw, list):
         return []
-    return [Attraction.model_validate(item) for item in raw]
+    attractions = [Attraction.model_validate(item) for item in raw]
+    return [a.model_copy(update={"indoor": None, "tags": [t for t in a.tags if t != "室內"]})
+            if _mixed_indoor(a.name) else a for a in attractions]
 
 
 def _score_attraction(attr: Attraction, preferences: list[str]) -> int:

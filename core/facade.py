@@ -83,6 +83,10 @@ def _run(request, previous=None):
                     record(trace,'Validation','validate_plans','success' if v.passed else 'error',
                            ', '.join(sorted({i.code for i in v.issues if i.severity=='error'})))
                     if v.passed:
+                        for p in plans:
+                            for i in v.issues:
+                                if i.code=='OPENING_HOURS_UNCONFIRMED' and i.option_id==p.option_id and i.message not in p.warnings:
+                                    p.warnings.append(i.message)
                         final=PlanningResponse(request_id=rid,options=plans,comparison=comparison,validation=v,trace=trace,status='ok',data_mode=mode)
                         if previous: final.revision=revision(previous,final)
                         return final

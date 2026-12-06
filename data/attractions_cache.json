@@ -1813,10 +1813,9 @@
     "tags": [
       "歷史建築",
       "宗教信仰",
-      "文化",
-      "室內"
+      "文化"
     ],
-    "indoor": true,
+    "indoor": null,
     "opening_hours": "每日06:00~22:00",
     "admission": {
       "category": "admission",

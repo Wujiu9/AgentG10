@@ -172,7 +172,7 @@ def _strip_closed_clauses(segment: str) -> str:
 
 def _extract_segment_weekdays(segment: str) -> set[int] | None:
     cleaned = _strip_closed_clauses(segment)
-    if any(k in cleaned for k in ("每日", "每天", "全週", "全年無休", "全天候", "24小時")):
+    if any(k in cleaned for k in ("每日", "每天", "全週", "全年無休")):
         range_pat = re.compile(
             r"(?:週|周|星期|禮拜)([一二三四五六日天])\s*(?:至|到|~|～|-|–)\s*(?:週|周|星期|禮拜)?([一二三四五六日天])"
         )
@@ -195,7 +195,7 @@ def _extract_segment_weekdays(segment: str) -> set[int] | None:
     if not days:
         if any(k in cleaned for k in ("非假日", "平日")):
             days.update(range(0, 5))
-        if any(k in cleaned for k in ("假日", "週末", "周末")):
+        if any(k in cleaned.replace("非假日", "") for k in ("假日", "週末", "周末")):
             days.update({5, 6})
 
     return days if days else None
@@ -221,14 +221,21 @@ def check_opening_hours(
     end_time: time,
 ) -> tuple[str | None, str | None]:
     """檢查參觀日期與時段是否符合營業時間。
-    回傳 (issue_code, reason)；若符合或無可解析資料則回傳 (None, None)。
+    回傳 (issue_code, reason)；已知時段符合則回傳 (None, None)。
+    缺少資料或特定複合格式回傳 OPENING_HOURS_UNCONFIRMED（警告）。
     """
     if not opening_hours or not opening_hours.strip():
-        return None, None
+        return "OPENING_HOURS_UNCONFIRMED", "缺少營業時間資料"
 
-    text = opening_hours.strip()
-    if any(k in text for k in ("24小時", "全天候", "全日開放", "全天開放", "00:00-24:00", "00:00~24:00")):
-        return None, None
+    text = re.sub(r"假\s+日", "假日", opening_hours.strip())
+    # The observation deck and the airport itself have different hours.
+    # Do not use the latter to validate a visit to the former.
+    if "機場開放時間" in text and _extract_time_ranges(text.split("機場開放時間", 1)[0]):
+        text = text.split("機場開放時間", 1)[0].strip()
+    # These descriptions combine distinct areas or seasonal schedules. Without
+    # a selected facility / season-specific rule, a union of ranges is unsafe.
+    if any(k in text for k in ("園區內-", "夏令時間", "冬令時間", "夏季期間", "非夏季期間", "●", "售票口與服務台")):
+        return "OPENING_HOURS_UNCONFIRMED", "不同區域或季節的營業時間需另行確認"
 
     weekday = visit_date.weekday()
     weekday_label = _WEEKDAY_ZH[weekday]
@@ -257,6 +264,16 @@ def check_opening_hours(
 
     for seg in segments:
         seg_ranges = _extract_time_ranges(seg)
+        # Full-day opening applies only to its own segment; never short-circuit
+        # a weekly closure or treat a 24-hour sub-area as the whole attraction.
+        if not seg_ranges and re.fullmatch(
+            r"(?:其餘|其他)?\s*(?:(?:每)?(?:週|周|星期|禮拜)[一二三四五六日天]"
+            r"(?:\s*(?:至|到|~|～|-|–)\s*(?:週|周|星期|禮拜)?[一二三四五六日天])?"
+            r"|每日|每天|平日|非假日|假日|週末|周末)?\s*"
+            r"(?:24\s*小時(?:開放)?|全天候(?:開放)?|全日開放|全天(?:開放)?)",
+            _strip_closed_clauses(seg).strip(),
+        ):
+            seg_ranges = [(0, 1440)]
         seg_days = _extract_segment_weekdays(seg)
         if not seg_ranges:
             continue
@@ -272,7 +289,7 @@ def check_opening_hours(
         return "CLOSED_DAY", f"{visit_date}（{weekday_label}）非開放日"
 
     if not day_ranges:
-        return None, None
+        return "OPENING_HOURS_UNCONFIRMED", "營業時間文字無法確認完整參觀時段"
 
     s_min = _to_minutes(start_time)
     e_min = _to_minutes(end_time)
@@ -498,6 +515,14 @@ def _validate_single_option(
                         f"（{stop.start_time.strftime('%H:%M')}-{stop.end_time.strftime('%H:%M')}）"
                         f"超出營業時間（{attr.opening_hours}），請調整參觀時段。"
                     ),
+                    option_id=opt_id,
+                ))
+
+            elif oh_code == "OPENING_HOURS_UNCONFIRMED":
+                issues.append(ValidationIssue(
+                    code=oh_code,
+                    severity="warning",
+                    message=f"{day.date} 景點「{attr.name}」：{_oh_reason}，請行前確認。",
                     option_id=opt_id,
                 ))
 
