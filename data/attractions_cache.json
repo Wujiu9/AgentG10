@@ -1,5 +1,121 @@
 [
   {
+    "id": "taipei_237",
+    "name": "臺北松山機場觀景台",
+    "district": "松山區",
+    "address": "105 臺北市松山區敦化北路340之9號",
+    "latitude": 25.06423,
+    "longitude": 121.55082,
+    "tags": [
+      "公共藝術",
+      "親子共遊",
+      "無障礙旅遊推薦景點",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "每日9:00~21:00 機場開放時間 : 05:00 ~ 23:00",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/237",
+    "fetched_at": "2026-12-06T15:49:51+08:00"
+  },
+  {
+    "id": "taipei_1548",
+    "name": "沅陵商店街_鞋子街",
+    "district": "中正區",
+    "address": "100 臺北市中正區沅陵街1號",
+    "latitude": 25.0428768,
+    "longitude": 121.5127084,
+    "tags": [
+      "主題商街"
+    ],
+    "indoor": null,
+    "opening_hours": "開放空間",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1548",
+    "fetched_at": "2026-12-06T15:49:51+08:00"
+  },
+  {
+    "id": "taipei_1576",
+    "name": "台北車站K區地下街_東森廣場",
+    "district": "中正區",
+    "address": "100 臺北市中正區南陽街與重慶南路間之忠孝西路正下方",
+    "latitude": 25.0471,
+    "longitude": 121.51527,
+    "tags": [
+      "主題商街",
+      "美食",
+      "室內",
+      "購物"
+    ],
+    "indoor": true,
+    "opening_hours": "上午11時至下午9時30分",
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1576",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市地下街商場公共空間免費進入（餐飲購物消費另計）"
+    },
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1576",
+    "fetched_at": "2026-12-06T15:49:51+08:00"
+  },
+  {
+    "id": "taipei_28",
+    "name": "臺北自來水園區",
+    "district": "中正區",
+    "address": "100 臺北市中正區思源街1號",
+    "latitude": 25.01253,
+    "longitude": 121.53,
+    "tags": [
+      "歷史建築",
+      "藝文館所",
+      "無障礙旅遊推薦景點",
+      "文化",
+      "室內"
+    ],
+    "indoor": null,
+    "opening_hours": "夏季期間 每年7月及8月：9時至18時(售票、入園至17時) 非夏季期間 每年1月至6月及9月至12月：9時至17時(售票、入園至16時) 備註： 1.每週一休園；週一適逢連續假日則照常營業。 2.水鄉庭園開放以夏季期間（７、８月）為主，非夏季期間依園區公告時間而定。",
+    "admission": null,
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/28",
+    "fetched_at": "2026-12-06T15:49:51+08:00"
+  },
+  {
+    "id": "taipei_31",
+    "name": "二二八和平公園",
+    "district": "中正區",
+    "address": "100 臺北市中正區懷寧街、襄陽路、公園路、凱達格蘭大道口",
+    "latitude": 25.04132,
+    "longitude": 121.51516,
+    "tags": [
+      "藝文館所",
+      "戶外踏青",
+      "公共藝術",
+      "親子共遊",
+      "文化",
+      "室內",
+      "戶外",
+      "自然",
+      "親子"
+    ],
+    "indoor": false,
+    "opening_hours": "每日 00:00-24:00",
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://pkl.gov.taipei/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市政府工務局公園處公告免費開放公共公園"
+    },
+    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/31",
+    "fetched_at": "2026-12-06T15:49:51+08:00"
+  },
+  {
     "id": "taipei_3813",
     "name": "艋舺夜市(俗稱萬華夜市)",
     "district": "萬華區",
@@ -13,18 +129,18 @@
       "購物"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 17:00-23:30",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3813",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市市場處公告公共夜市商圈，免費入場（餐飲消費另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3813",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3812",
@@ -45,19 +161,19 @@
       "購物",
       "親子"
     ],
-    "indoor": null,
-    "opening_hours": null,
+    "indoor": true,
+    "opening_hours": "每日 11:00-22:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3812",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "園區與商場公共空間免費進入（賽事與演唱會購票另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3812",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_231",
@@ -76,7 +192,7 @@
     "opening_hours": "全天開放",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/231",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_177",
@@ -100,11 +216,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/177",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/177",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1572",
@@ -121,7 +237,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1572",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_422",
@@ -140,7 +256,7 @@
     "opening_hours": "週二至週四09:00 ~ 21:00 週五及國定假日前一天09:00 ~ 22:00 週六及國定假日08:30 ~ 22:00 週日及國定假日最後一天08:30 ~ 21:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/422",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1536",
@@ -155,19 +271,19 @@
       "戶外",
       "購物"
     ],
-    "indoor": null,
-    "opening_hours": null,
+    "indoor": false,
+    "opening_hours": "每日 17:00-23:30",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1536",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市市場處公告公共夜市商圈，免費入場（餐飲消費另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1536",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1534",
@@ -184,7 +300,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1534",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_257",
@@ -198,7 +314,8 @@
       "藝文館所",
       "無障礙旅遊推薦景點",
       "文化",
-      "室內"
+      "室內",
+      "親子"
     ],
     "indoor": true,
     "opening_hours": "週二至週日每日上午9:30起至下午5:00止 ＊每週一、除夕及春節初一休館。 ＊逢國定假日及連續假期均照常開館",
@@ -208,11 +325,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.ntm.gov.tw/content_150.html",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "官方公告本館暨古生物館全票 NT$30/人"
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "官方公告國立臺灣博物館本館暨古生物館全票 NT$30/人"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/257",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_418",
@@ -228,18 +345,18 @@
       "戶外"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 06:00-20:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
-      "source_url": "https://www.travel.taipei/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "臺北市開放歷史街區，免費參觀"
+      "source_url": "https://www.travel.taipei/zh-tw/attraction/details/418",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市歷史宮廟，免費參拜參觀"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/418",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_184",
@@ -263,11 +380,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/184",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/184",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1584",
@@ -290,11 +407,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1584",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放街區與水岸空間，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1584",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1547",
@@ -311,23 +428,7 @@
     "opening_hours": "一般店家營業約10:00~22:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1547",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
-  },
-  {
-    "id": "taipei_1548",
-    "name": "沅陵商店街_鞋子街",
-    "district": "中正區",
-    "address": "100 臺北市中正區沅陵街1號",
-    "latitude": 25.0428768,
-    "longitude": 121.5127084,
-    "tags": [
-      "主題商街"
-    ],
-    "indoor": null,
-    "opening_hours": "開放空間",
-    "admission": null,
-    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1548",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_383",
@@ -351,11 +452,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/383",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/383",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_9",
@@ -376,39 +477,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/9",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
-  },
-  {
-    "id": "taipei_31",
-    "name": "二二八和平公園",
-    "district": "中正區",
-    "address": "100 臺北市中正區懷寧街、襄陽路、公園路、凱達格蘭大道口",
-    "latitude": 25.04132,
-    "longitude": 121.51516,
-    "tags": [
-      "藝文館所",
-      "戶外踏青",
-      "公共藝術",
-      "親子共遊",
-      "文化",
-      "室內",
-      "戶外",
-      "自然",
-      "親子"
-    ],
-    "indoor": null,
-    "opening_hours": null,
-    "admission": {
-      "category": "admission",
-      "amount_twd": 0,
-      "unit": "person",
-      "evidence": "verified",
-      "source_url": "https://pkl.gov.taipei/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "臺北市政府工務局公園處公告免費開放公共公園"
-    },
-    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/31",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1800",
@@ -428,7 +497,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1800",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_380",
@@ -448,7 +517,7 @@
     "opening_hours": "全天",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/380",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_233",
@@ -469,7 +538,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/233",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1561",
@@ -484,7 +553,7 @@
       "戶外",
       "購物"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "每日18:00~24:00",
     "admission": {
       "category": "admission",
@@ -492,11 +561,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1561",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市市場處公告公共夜市商圈，免費入場（餐飲消費另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1561",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_246",
@@ -516,27 +585,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/246",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
-  },
-  {
-    "id": "taipei_28",
-    "name": "臺北自來水園區",
-    "district": "中正區",
-    "address": "100 臺北市中正區思源街1號",
-    "latitude": 25.01253,
-    "longitude": 121.53,
-    "tags": [
-      "歷史建築",
-      "藝文館所",
-      "無障礙旅遊推薦景點",
-      "文化",
-      "室內"
-    ],
-    "indoor": null,
-    "opening_hours": "夏季期間 每年7月及8月：9時至18時(售票、入園至17時) 非夏季期間 每年1月至6月及9月至12月：9時至17時(售票、入園至16時) 備註： 1.每週一休園；週一適逢連續假日則照常營業。 2.水鄉庭園開放以夏季期間（７、８月）為主，非夏季期間依園區公告時間而定。",
-    "admission": null,
-    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/28",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2175",
@@ -555,18 +604,18 @@
       "親子"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2175",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2175",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1563",
@@ -589,32 +638,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1563",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市市場處公告公共夜市商圈，免費入場（餐飲消費另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1563",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
-  },
-  {
-    "id": "taipei_237",
-    "name": "臺北松山機場觀景台",
-    "district": "松山區",
-    "address": "105 臺北市松山區敦化北路340之9號",
-    "latitude": 25.06423,
-    "longitude": 121.55082,
-    "tags": [
-      "公共藝術",
-      "親子共遊",
-      "無障礙旅遊推薦景點",
-      "戶外",
-      "自然",
-      "親子"
-    ],
-    "indoor": false,
-    "opening_hours": "每日9:00~21:00 機場開放時間 : 05:00 ~ 23:00",
-    "admission": null,
-    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/237",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_217",
@@ -631,7 +659,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/217",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1535",
@@ -647,18 +675,18 @@
       "購物"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 17:00-23:30",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1535",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市市場處公告公共夜市商圈，免費入場（餐飲消費另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1535",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1538",
@@ -681,11 +709,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1538",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市市場處公告公共夜市商圈，免費入場（餐飲消費另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1538",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_68",
@@ -708,11 +736,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.lungshan.org.tw/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "官方公告免費入寺參拜參觀"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/68",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3811",
@@ -730,7 +758,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3811",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3805",
@@ -748,7 +776,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3805",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3800",
@@ -767,7 +795,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3800",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3796",
@@ -786,7 +814,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3796",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3687",
@@ -803,11 +831,11 @@
       "自然",
       "親子"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "周一至周日10:00-22:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3687",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3686",
@@ -828,7 +856,7 @@
     "opening_hours": "周二至周六10:00-16:00 (週一、週日及國定假日休館，如遇國定假日為連假亦休館)。",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3686",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3685",
@@ -849,7 +877,7 @@
     "opening_hours": "周二至周日10:00-17:00 （週一休館）",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3685",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3683",
@@ -868,7 +896,7 @@
     "opening_hours": "配合使用單位之展演節目規劃需求辦理，如：14:30場次、13:30開放觀眾入場，19:30場次、18:30開放觀眾入場。",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3683",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3682",
@@ -887,7 +915,7 @@
     "opening_hours": "週二至週日09:00-18:00，週一及國定假日休館",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3682",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3681",
@@ -905,7 +933,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3681",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3679",
@@ -925,7 +953,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3679",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3678",
@@ -944,7 +972,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3678",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3676",
@@ -960,11 +988,19 @@
       "文化",
       "室內"
     ],
-    "indoor": null,
+    "indoor": true,
     "opening_hours": "周二至週日11:00-19:00 （週一休館）",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.taipeiinfohub.com.tw/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市政府文化局歷史建築館舍，免費參觀"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3676",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3674",
@@ -982,7 +1018,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3674",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3673",
@@ -999,7 +1035,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3673",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3672",
@@ -1016,7 +1052,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3672",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3671",
@@ -1032,7 +1068,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3671",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3670",
@@ -1048,7 +1084,7 @@
     "opening_hours": "開放空間 *現為停車場及大樓",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3670",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3669",
@@ -1064,7 +1100,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3669",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3668",
@@ -1080,7 +1116,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3668",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3667",
@@ -1096,7 +1132,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3667",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2666",
@@ -1114,7 +1150,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2666",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2647",
@@ -1133,7 +1169,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2647",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2643",
@@ -1149,7 +1185,7 @@
     "opening_hours": "星期一 休息 星期二 休息 星期三 09:00–18:00 星期四 09:00–18:00 星期五 09:00–18:00 星期六 13:00–19:00 星期日 09:00–18:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2643",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2641",
@@ -1162,13 +1198,14 @@
       "藝文館所",
       "無障礙旅遊推薦景點",
       "文化",
-      "室內"
+      "室內",
+      "親子"
     ],
     "indoor": true,
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2641",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2340",
@@ -1186,7 +1223,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2340",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1980",
@@ -1209,12 +1246,12 @@
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
-      "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1980",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "臺北市立公共圖書館與市政開放館舍，常設免費參觀"
+      "source_url": "https://www.228.org.tw/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "官方公告二二八國家紀念館常設展免費參觀"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1980",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1870",
@@ -1232,7 +1269,7 @@
     "opening_hours": "週二至週日11:00~19:00，週一公休",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1870",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1869",
@@ -1250,7 +1287,7 @@
     "opening_hours": "週一至週六11:00~19:00，週日休館",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1869",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1863",
@@ -1268,7 +1305,7 @@
     "opening_hours": "週二至週六 13:00~19:00 , 週一休館，週日採預約制",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1863",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1862",
@@ -1286,7 +1323,7 @@
     "opening_hours": "依活動而定",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1862",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1861",
@@ -1304,7 +1341,7 @@
     "opening_hours": "週一 ~ 週五 10：30~19：00 (六日僅開放場地租借。如欲周末場勘，請先行預約)",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1861",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1859",
@@ -1322,7 +1359,7 @@
     "opening_hours": "週一至週五 9:00~17:00，週六週日不開放",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1859",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1858",
@@ -1340,7 +1377,7 @@
     "opening_hours": "週一至週五 9:00-18:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1858",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1857",
@@ -1359,7 +1396,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1857",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1856",
@@ -1377,7 +1414,7 @@
     "opening_hours": "週一至週五 9:00~18:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1856",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1855",
@@ -1395,7 +1432,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1855",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1851",
@@ -1409,18 +1446,18 @@
       "戶外"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1851",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放街區與水岸空間，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1851",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1795",
@@ -1438,7 +1475,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1795",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_1551",
@@ -1455,7 +1492,7 @@
     "opening_hours": "各店家營業時間不同",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/1551",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_258",
@@ -1474,7 +1511,7 @@
     "opening_hours": "週一至週六 10:00-18:00 (週日休館) ※詳細開館時間請至官方網站查詢。",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/258",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_229",
@@ -1500,11 +1537,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.songshanculturalpark.org/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "官方公告園區公共空間免費入園（特展另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/229",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_219",
@@ -1524,11 +1561,11 @@
       "自然",
       "親子"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "週二至週日9:00 - 18:00，週一休館(其他休館日請參照館方公告)",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/219",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_211",
@@ -1552,11 +1589,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.zoo.gov.taipei/cp.aspx?n=125620A24C217E2B",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "官方公告一般民眾全票 NT$100/人（臺北市民 NT$60/人）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/211",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_206",
@@ -1576,7 +1613,7 @@
     "opening_hours": "週二至週日 10：00~18：00 ; 週一及國定假日休館",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/206",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_191",
@@ -1597,15 +1634,15 @@
     "opening_hours": "夏令時間（4 - 9月） 中心 09:00-17:00 (假日到18:00) 戶外 09:00-17:30 (假日到18:30) 冬令時間 ( 10-3月 ) 非假日：9:00-17:00 假 日：9:00-17:30",
     "admission": {
       "category": "admission",
-      "amount_twd": 0,
+      "amount_twd": 60,
       "unit": "person",
       "evidence": "verified",
-      "source_url": "https://www.travel.taipei/zh-tw/attraction/details/191",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "臺北市公共開放公園與步道，免費進入"
+      "source_url": "https://gd-park.org.tw/visit/ticket",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "官方公告關渡自然公園全票 NT$60/人"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/191",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_176",
@@ -1629,11 +1666,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/176",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/176",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_29",
@@ -1652,11 +1689,11 @@
       "自然",
       "親子"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "●士林官邸正館 週二至周日09:30~12:00 (售票至11:50，最後入場時間為11:50)、 13:30~17:00 (售票至16:50，最後入場時間為16:50)。 休館日：每周一、農曆春節、清明節、端午節、中秋節、固定養護時間(每年九月間兩週)及特殊情況休館。 ●士林官邸公園 週一至週日08:00-18:00",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/29",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_40",
@@ -1674,9 +1711,17 @@
     ],
     "indoor": true,
     "opening_hours": "周二至日10:00-17:00 （週一休館）",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 80,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.pact.taipei/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "官方公告台北偶戲館一般門票 NT$80/人"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/40",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_41",
@@ -1694,18 +1739,18 @@
       "親子"
     ],
     "indoor": true,
-    "opening_hours": null,
+    "opening_hours": "週二至週日 09:00-17:00（週一休館）",
     "admission": {
       "category": "admission",
       "amount_twd": 40,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://tam.gov.taipei/cp.aspx?n=B64052C7930D4913",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "官方公告展示場全票 NT$40/人"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/41",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_55",
@@ -1726,7 +1771,7 @@
     "opening_hours": "可參考官網公演節目表",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/55",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_58",
@@ -1746,9 +1791,17 @@
     ],
     "indoor": true,
     "opening_hours": "星期二至星期日，上午 9 時至下午 5 時(下午 4 時 30 分停止入場) 休館時間： 1.星期一 2.除夕暨春節初一至初二、民族掃墓節、端午節、中秋節",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 30,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://museum.post.gov.tw/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "中華郵政官方公告郵政博物館全票 NT$30/人"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/58",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_61",
@@ -1771,11 +1824,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.baoan.org.tw/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "官方公告免費參觀"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/61",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2576",
@@ -1793,18 +1846,18 @@
       "親子"
     ],
     "indoor": true,
-    "opening_hours": null,
+    "opening_hours": "週二至週日 09:30-17:00（週一休館）",
     "admission": {
       "category": "admission",
-      "amount_twd": 30,
+      "amount_twd": 100,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.ntm.gov.tw/content_150.html",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "官方公告本館暨古生物館全票 NT$30/人"
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "官方公告國立臺灣博物館鐵道部園區全票 NT$100/人"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2576",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_218",
@@ -1823,7 +1876,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/218",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_260",
@@ -1842,9 +1895,17 @@
     ],
     "indoor": false,
     "opening_hours": "週一至週日 5:30-22:00",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://tpbg.tfri.gov.tw/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "農業部林業試驗所官方公告免費入園參觀"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/260",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_203",
@@ -1863,9 +1924,17 @@
     ],
     "indoor": true,
     "opening_hours": "兩廳院售票口與服務台營業時間為每日12:00-20:00，公共區域開放時間為每日11:30-21:00，農曆春節及保養日期將暫停服務與開放。",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://npac-ntch.org/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "官方公告兩廳院大廳與公共藝文空間免費參觀（演出購票另計）"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/203",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_57",
@@ -1886,7 +1955,7 @@
     "opening_hours": "週二～週日 10：00～18：00 (售票至17：00止) 週一休館 大年初一起正常開館 (除夕及小年夜休館) 特殊開、休館日以最新公告為準",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/57",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_80",
@@ -1902,7 +1971,7 @@
     "opening_hours": "開放時間：每星期二、四、六，9:30~12:00；14:00~16:30 (有導覽志工在場服務，每月第三週週六上午無導覽)。",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/80",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_392",
@@ -1921,7 +1990,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/392",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_357",
@@ -1938,7 +2007,7 @@
     "opening_hours": "全天開放",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/357",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_347",
@@ -1953,19 +2022,19 @@
       "文化",
       "室內"
     ],
-    "indoor": null,
+    "indoor": true,
     "opening_hours": "週二~週日 9:00~17:00 (週一、春節、端午節、中秋節為休館日)",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
-      "source_url": "https://www.travel.taipei/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "臺北市開放歷史街區，免費參觀"
+      "source_url": "https://tttc.gov.taipei/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市藝文推廣處官方公告常設展示空間免費參觀（演出節目購票另計）"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/347",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3677",
@@ -1983,7 +2052,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3677",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_3675",
@@ -2002,7 +2071,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/3675",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2668",
@@ -2019,18 +2088,18 @@
       "親子"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2668",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2668",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2667",
@@ -2047,18 +2116,18 @@
       "親子"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2667",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2667",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2665",
@@ -2072,18 +2141,18 @@
       "戶外"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "開放空間",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2665",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放街區與水岸空間，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2665",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2664",
@@ -2100,7 +2169,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2664",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2663",
@@ -2120,11 +2189,11 @@
       "自然",
       "親子"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2663",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2662",
@@ -2148,11 +2217,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2662",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2662",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2661",
@@ -2171,7 +2240,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2661",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2660",
@@ -2195,11 +2264,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2660",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2660",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2659",
@@ -2218,7 +2287,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2659",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2658",
@@ -2236,7 +2305,7 @@
     "opening_hours": "全天開放",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2658",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2657",
@@ -2253,18 +2322,18 @@
       "親子"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2657",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2657",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2656",
@@ -2283,7 +2352,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2656",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2655",
@@ -2296,13 +2365,14 @@
       "親子共遊",
       "主題商街",
       "無障礙旅遊推薦景點",
-      "親子"
+      "親子",
+      "室內"
     ],
-    "indoor": null,
+    "indoor": true,
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2655",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2654",
@@ -2314,14 +2384,23 @@
     "tags": [
       "親子共遊",
       "主題商街",
+      "購物",
       "親子",
       "室內"
     ],
     "indoor": true,
-    "opening_hours": null,
-    "admission": null,
+    "opening_hours": "每日 11:00-21:30",
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.citylink.tw/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "百貨商場公共空間免費進入（餐飲購物消費另計）"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2654",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2653",
@@ -2342,7 +2421,7 @@
     "opening_hours": "全天開放",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2653",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2652",
@@ -2358,18 +2437,18 @@
       "戶外"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "開放空間",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2652",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放街區與水岸空間，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2652",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2651",
@@ -2381,9 +2460,10 @@
     "tags": [
       "主題商街",
       "美食",
-      "購物"
+      "購物",
+      "戶外"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "請依各店家營業時間為主",
     "admission": {
       "category": "admission",
@@ -2391,11 +2471,11 @@
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2651",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放街區與水岸空間，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2651",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2650",
@@ -2412,7 +2492,7 @@
     "opening_hours": "上午6時至凌晨0時",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2650",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2649",
@@ -2429,7 +2509,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2649",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2642",
@@ -2447,7 +2527,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2642",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2640",
@@ -2458,13 +2538,14 @@
     "longitude": 121.6066468,
     "tags": [
       "歷史建築",
-      "文化"
+      "文化",
+      "戶外"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2640",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2639",
@@ -2475,13 +2556,14 @@
     "longitude": 121.61389,
     "tags": [
       "歷史建築",
-      "文化"
+      "文化",
+      "戶外"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2639",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2638",
@@ -2504,12 +2586,12 @@
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
-      "source_url": "https://www.travel.taipei/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
-      "note": "臺北市開放歷史街區，免費參觀"
+      "source_url": "https://pkl.gov.taipei/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市政府工務局公園處公告免費開放公共公園"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2638",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2637",
@@ -2528,7 +2610,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2637",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2636",
@@ -2549,7 +2631,7 @@
     "opening_hours": "營業時間：上午11:00開館 至 晚上21:00閉館。(營業時間內，免費開放參觀) 休館日：每周一暨每年除夕農曆新年休館。 暫停營業：天然災害依臺北市政府公告配合暫停營業。",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2636",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2375",
@@ -2568,7 +2650,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2375",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2374",
@@ -2587,7 +2669,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2374",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2373",
@@ -2605,7 +2687,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2373",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2365",
@@ -2622,7 +2704,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2365",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2346",
@@ -2635,13 +2717,14 @@
       "藝文館所",
       "無障礙旅遊推薦景點",
       "文化",
-      "室內"
+      "室內",
+      "親子"
     ],
     "indoor": true,
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2346",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2344",
@@ -2653,13 +2736,14 @@
     "tags": [
       "藝文館所",
       "文化",
-      "室內"
+      "室內",
+      "親子"
     ],
     "indoor": true,
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2344",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2342",
@@ -2677,7 +2761,7 @@
     "opening_hours": "週三到週六 12:00-17:00(週一、週二、週日公休)",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2342",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2336",
@@ -2694,7 +2778,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2336",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2274",
@@ -2710,9 +2794,17 @@
     ],
     "indoor": true,
     "opening_hours": "開館時間：週二至週日，10:00 ~ 18:00（售票至17:30） 休館時間：週一及特殊日休館；（112年）特殊休館日為農曆年節（1/21除夕 – 1/24初三）、端午節（6/22）、中秋節（9/29）。",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 50,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.songyancourt.com/tdm",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "台灣設計研究院官方公告台灣設計館全票 NT$50/人"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2274",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2273",
@@ -2728,7 +2820,7 @@
     "opening_hours": "星期一至星期五 08:30–17:30",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2273",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2272",
@@ -2745,7 +2837,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2272",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2270",
@@ -2761,18 +2853,18 @@
       "戶外"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "開放空間",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2270",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放街區與水岸空間，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2270",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2269",
@@ -2790,7 +2882,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2269",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2267",
@@ -2805,18 +2897,18 @@
       "自然"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2267",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2267",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2266",
@@ -2835,7 +2927,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2266",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2265",
@@ -2854,7 +2946,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2265",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2264",
@@ -2873,7 +2965,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2264",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2263",
@@ -2890,7 +2982,7 @@
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2263",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2262",
@@ -2909,7 +3001,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2262",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2261",
@@ -2927,10 +3019,18 @@
       "室內"
     ],
     "indoor": true,
-    "opening_hours": null,
-    "admission": null,
+    "opening_hours": "週三至週日 10:00-18:00（週一、週二休館）",
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2261",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "臺北市定古蹟文化館舍，常設展免費入館參觀"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2261",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2260",
@@ -2948,7 +3048,7 @@
     "opening_hours": "週二-週四 09:00-19:00 週五-周日 09:00-21:00 週一休園",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2260",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2259",
@@ -2966,18 +3066,18 @@
       "親子"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2259",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市公共開放公園與步道，免費進入"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2259",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2257",
@@ -2994,18 +3094,18 @@
       "親子"
     ],
     "indoor": false,
-    "opening_hours": null,
+    "opening_hours": "每日 00:00-24:00",
     "admission": {
       "category": "admission",
       "amount_twd": 0,
       "unit": "person",
       "evidence": "verified",
       "source_url": "https://pkl.gov.taipei/",
-      "checked_at": "2026-11-27T00:00:00+08:00",
+      "checked_at": "2026-12-06T00:00:00+08:00",
       "note": "臺北市政府工務局公園處公告免費開放公共公園"
     },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2257",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2256",
@@ -3022,7 +3122,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2256",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2250",
@@ -3039,7 +3139,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2250",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2236",
@@ -3057,7 +3157,7 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2236",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2217",
@@ -3074,11 +3174,11 @@
       "自然",
       "親子"
     ],
-    "indoor": null,
+    "indoor": false,
     "opening_hours": "開放空間",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2217",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2216",
@@ -3094,9 +3194,17 @@
     ],
     "indoor": true,
     "opening_hours": "每週二至週日 10:00 ~ 18:00 （週一休館）",
-    "admission": null,
+    "admission": {
+      "category": "admission",
+      "amount_twd": 0,
+      "unit": "person",
+      "evidence": "verified",
+      "source_url": "https://tlb.nmtl.gov.tw/",
+      "checked_at": "2026-12-06T00:00:00+08:00",
+      "note": "國立臺灣文學館官方公告免費入館參觀"
+    },
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2216",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2215",
@@ -3107,13 +3215,13 @@
     "longitude": 121.5662058,
     "tags": [
       "其他",
-      "戶外"
+      "室內"
     ],
-    "indoor": false,
+    "indoor": true,
     "opening_hours": "週日至週三 11：30 ~ 21：30 週四至週六(含例假日前夕) 11：30 ~ 22：00 ※每日最終售票時間為營業結束前1小時。 (特殊時段請依現場及官網公告為主)",
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2215",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   },
   {
     "id": "taipei_2214",
@@ -3132,23 +3240,6 @@
     "opening_hours": null,
     "admission": null,
     "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2214",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
-  },
-  {
-    "id": "taipei_2213",
-    "name": "葫蘆國小跨堤人行陸橋",
-    "district": "士林區",
-    "address": "111 臺北市士林區環河北路三段",
-    "latitude": 25.0834806,
-    "longitude": 121.506933,
-    "tags": [
-      "單車遊蹤",
-      "公共藝術"
-    ],
-    "indoor": null,
-    "opening_hours": null,
-    "admission": null,
-    "source_url": "https://www.travel.taipei/zh-tw/attraction/details/2213",
-    "fetched_at": "2026-11-29T15:10:06+08:00"
+    "fetched_at": "2026-12-06T15:49:51+08:00"
   }
 ]
