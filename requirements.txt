@@ -1,0 +1,6 @@
+pydantic>=2.10,<3
+pytest>=8,<10
+openai-agents==0.26.0
+python-dotenv==1.2.4
+streamlit==1.67.0
+plotly==6.5.2

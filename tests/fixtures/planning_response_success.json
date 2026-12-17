@@ -1,0 +1,347 @@
+{
+  "request_id": "mock-001",
+  "options": [
+    {
+      "option_id": "economy",
+      "label": "經濟型",
+      "days": [
+        {
+          "date": "2026-12-05",
+          "stops": [
+            {
+              "attraction_id": "mock_economy_1",
+              "attraction": {
+                "id": "mock_economy_1",
+                "name": "虛構測試景點 mock_economy_1",
+                "district": "中正區",
+                "address": "模擬地址（不可導航）",
+                "latitude": null,
+                "longitude": null,
+                "tags": [
+                  "文化"
+                ],
+                "indoor": false,
+                "opening_hours": null,
+                "admission": null,
+                "source_url": "https://example.invalid/mock",
+                "fetched_at": "2026-11-24T12:00:00+08:00"
+              },
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "duration_minutes": 60,
+              "cost_refs": [
+                "mock_economy_1"
+              ],
+              "activity": "模擬活動"
+            }
+          ],
+          "weather": {
+            "date": "2026-12-05",
+            "condition": null,
+            "status": "unavailable",
+            "precipitation_probability": null
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "stops": [
+            {
+              "attraction_id": "mock_economy_2",
+              "attraction": {
+                "id": "mock_economy_2",
+                "name": "虛構測試景點 mock_economy_2",
+                "district": "中正區",
+                "address": "模擬地址（不可導航）",
+                "latitude": null,
+                "longitude": null,
+                "tags": [
+                  "文化"
+                ],
+                "indoor": false,
+                "opening_hours": null,
+                "admission": null,
+                "source_url": "https://example.invalid/mock",
+                "fetched_at": "2026-11-24T12:00:00+08:00"
+              },
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "duration_minutes": 60,
+              "cost_refs": [
+                "mock_economy_2"
+              ],
+              "activity": "模擬活動"
+            }
+          ],
+          "weather": {
+            "date": "2026-12-06",
+            "condition": null,
+            "status": "unavailable",
+            "precipitation_probability": null
+          }
+        }
+      ],
+      "cost_breakdown": {
+        "admission": 0,
+        "transport": 400,
+        "food": 1000,
+        "lodging": 1600,
+        "other": 0
+      },
+      "cost_items": [
+        {
+          "id": "food",
+          "label": "模擬food",
+          "price": {
+            "category": "food",
+            "amount_twd": 250,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 4,
+          "subtotal_twd": 1000
+        },
+        {
+          "id": "transport",
+          "label": "模擬transport",
+          "price": {
+            "category": "transport",
+            "amount_twd": 100,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 4,
+          "subtotal_twd": 400
+        },
+        {
+          "id": "lodging",
+          "label": "模擬lodging",
+          "price": {
+            "category": "lodging",
+            "amount_twd": 1600,
+            "unit": "night",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 1,
+          "subtotal_twd": 1600
+        },
+        {
+          "id": "mock_economy_1",
+          "label": "模擬admission",
+          "price": {
+            "category": "admission",
+            "amount_twd": 0,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 2,
+          "subtotal_twd": 0
+        },
+        {
+          "id": "mock_economy_2",
+          "label": "模擬admission",
+          "price": {
+            "category": "admission",
+            "amount_twd": 0,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 2,
+          "subtotal_twd": 0
+        }
+      ],
+      "total_cost_twd": 3000,
+      "remaining_budget_twd": 2000,
+      "warnings": [
+        "虛構測試資料，非實際行程"
+      ],
+      "strategy_summary": "測試經濟策略"
+    },
+    {
+      "option_id": "balanced",
+      "label": "均衡型",
+      "days": [
+        {
+          "date": "2026-12-05",
+          "stops": [
+            {
+              "attraction_id": "mock_balanced_1",
+              "attraction": {
+                "id": "mock_balanced_1",
+                "name": "虛構測試景點 mock_balanced_1",
+                "district": "中正區",
+                "address": "模擬地址（不可導航）",
+                "latitude": null,
+                "longitude": null,
+                "tags": [
+                  "文化"
+                ],
+                "indoor": false,
+                "opening_hours": null,
+                "admission": null,
+                "source_url": "https://example.invalid/mock",
+                "fetched_at": "2026-11-24T12:00:00+08:00"
+              },
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "duration_minutes": 60,
+              "cost_refs": [
+                "mock_balanced_1"
+              ],
+              "activity": "模擬活動"
+            }
+          ],
+          "weather": {
+            "date": "2026-12-05",
+            "condition": null,
+            "status": "unavailable",
+            "precipitation_probability": null
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "stops": [
+            {
+              "attraction_id": "mock_balanced_2",
+              "attraction": {
+                "id": "mock_balanced_2",
+                "name": "虛構測試景點 mock_balanced_2",
+                "district": "中正區",
+                "address": "模擬地址（不可導航）",
+                "latitude": null,
+                "longitude": null,
+                "tags": [
+                  "文化"
+                ],
+                "indoor": false,
+                "opening_hours": null,
+                "admission": null,
+                "source_url": "https://example.invalid/mock",
+                "fetched_at": "2026-11-24T12:00:00+08:00"
+              },
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "duration_minutes": 60,
+              "cost_refs": [
+                "mock_balanced_2"
+              ],
+              "activity": "模擬活動"
+            }
+          ],
+          "weather": {
+            "date": "2026-12-06",
+            "condition": null,
+            "status": "unavailable",
+            "precipitation_probability": null
+          }
+        }
+      ],
+      "cost_breakdown": {
+        "admission": 600,
+        "transport": 400,
+        "food": 1400,
+        "lodging": 1600,
+        "other": 0
+      },
+      "cost_items": [
+        {
+          "id": "food",
+          "label": "模擬food",
+          "price": {
+            "category": "food",
+            "amount_twd": 350,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 4,
+          "subtotal_twd": 1400
+        },
+        {
+          "id": "transport",
+          "label": "模擬transport",
+          "price": {
+            "category": "transport",
+            "amount_twd": 100,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 4,
+          "subtotal_twd": 400
+        },
+        {
+          "id": "lodging",
+          "label": "模擬lodging",
+          "price": {
+            "category": "lodging",
+            "amount_twd": 1600,
+            "unit": "night",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 1,
+          "subtotal_twd": 1600
+        },
+        {
+          "id": "mock_balanced_1",
+          "label": "模擬admission",
+          "price": {
+            "category": "admission",
+            "amount_twd": 150,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 2,
+          "subtotal_twd": 300
+        },
+        {
+          "id": "mock_balanced_2",
+          "label": "模擬admission",
+          "price": {
+            "category": "admission",
+            "amount_twd": 150,
+            "unit": "person",
+            "evidence": "estimated",
+            "note": "虛構測試配額，非真實價格"
+          },
+          "quantity": 2,
+          "subtotal_twd": 300
+        }
+      ],
+      "total_cost_twd": 4000,
+      "remaining_budget_twd": 1000,
+      "warnings": [
+        "虛構測試資料，非實際行程"
+      ],
+      "strategy_summary": "測試均衡策略"
+    }
+  ],
+  "comparison": {
+    "cost_difference_twd": 1000,
+    "category_differences_twd": {
+      "admission": 600,
+      "transport": 0,
+      "food": 400,
+      "lodging": 0,
+      "other": 0
+    },
+    "summary": "虛構雙方案格式範例"
+  },
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "checks": [
+      "mock_fixture_only"
+    ]
+  },
+  "trace": [],
+  "status": "ok",
+  "data_mode": "mock",
+  "message": "僅供介面測試，沒有執行 Agent 或正式 Validation"
+}
